@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+/* `important`: RNW injects UNLAYERED runtime styles (default black text,
+   flex-grow:0) which beat layered utilities regardless of order — v4's
+   important flag puts utilities back on top. Native (NW5 runtime) unaffected. */
+@import 'tailwindcss' important;
 @import '@sos/theme/theme.css';
 
 @source '../components';
