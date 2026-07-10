@@ -7,3 +7,6 @@
 @source './components/**/*.{ts,tsx}';
 @source '../../packages/ui';
 @source '../../packages/app/features';
+@source '../../packages/app/home/components';
+@source '../../packages/app/events/components';
+@source '../../packages/app/about/components';

@@ -3,6 +3,7 @@
 // `pnpm gen domain <name>`.
 export { HomeScreen } from './features/home/screen';
 export { EventsScreen } from './features/events/screen';
+export { EventDetailScreen } from './features/event-detail/screen';
 export { CommunityScreen } from './features/community/screen';
 export { ProfileScreen } from './features/profile/screen';
 export { SignInScreen } from './features/auth/sign-in/screen';

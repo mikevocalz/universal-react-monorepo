@@ -7,4 +7,5 @@ export const eventsKeys = {
   lists: () => [...eventsKeys.all, 'list'] as const,
   upcoming: () => [...eventsKeys.lists(), 'upcoming'] as const,
   detail: (id: string) => [...eventsKeys.all, 'detail', id] as const,
+  tonight: () => [...eventsKeys.all, 'tonight'] as const,
 };

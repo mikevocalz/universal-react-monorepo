@@ -11,6 +11,7 @@ const config: StorybookConfig = {
     '../../../packages/ui/*.stories.@(ts|tsx)',
     '../../../packages/ui/primitives/*.stories.@(ts|tsx)',
     '../../../packages/app/features/**/*.stories.@(ts|tsx)',
+    '../../../packages/app/*/components/*.stories.@(ts|tsx)',
   ],
   viteFinal: async (viteConfig) => {
     viteConfig.plugins = [
