@@ -27,7 +27,9 @@
     "react-native-mmkv": "catalog:",
     "server-only": "catalog:",
     "@legendapp/list": "catalog:",
-    "@tanstack/react-virtual": "catalog:"
+    "@tanstack/react-virtual": "catalog:",
+    "react-native-audio-api": "catalog:",
+    "expo-video": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

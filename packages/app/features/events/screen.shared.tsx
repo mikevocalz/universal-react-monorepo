@@ -40,7 +40,7 @@ export function EventsScreen({ onOpenEvent, onAddEvent }: EventsScreenProps) {
   const now = new Date();
 
   return (
-    <ScrollView className="flex-1 bg-surface">
+    <ScrollView className="min-h-screen w-full flex-1 bg-surface">
       <Container width="feed" className="gap-4 py-6">
         <View className="flex-row items-center justify-between">
           <Heading level={1} size="display-sm">Events</Heading>

@@ -20,7 +20,8 @@
     "tailwind-variants": "catalog:",
     "@expo/html-elements": "catalog:",
     "react-native-css": "catalog:",
-    "@expo/ui": "catalog:"
+    "@expo/ui": "catalog:",
+    "react-native-pulsar": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

@@ -30,6 +30,13 @@ html {
   background: transparent;
 }
 
+/* RNW's runtime stylesheet injects flex-grow:0 defaults AFTER build CSS and
+   wins ties against .flex-1 on screen roots. Higher-specificity rules restore
+   the full-height contract (see feedback memory: screens fill the viewport). */
+body main[role='main'] {
+  flex: 1 1 auto;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-text);

@@ -28,6 +28,7 @@ catalog:
   expo-symbols: ~57.0.0
   expo-system-ui: ~57.0.0
   expo-web-browser: ~57.0.0
+  expo-video: ~57.0.0
   react-native-gesture-handler: ~2.32.0
   react-native-reanimated: ~4.5.0
   react-native-safe-area-context: 5.7.0
@@ -70,6 +71,7 @@ catalog:
   react-native-ease: 0.7.3
   "@shopify/react-native-skia": 2.6.9 # stable now covers the New-Arch line; @next tag is behind stable
   react-native-audio-api: 0.13.1
+  react-native-pulsar: 1.6.1
   tone: 15.1.22
 
   # backend / cms
