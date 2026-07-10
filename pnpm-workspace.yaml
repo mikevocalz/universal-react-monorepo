@@ -73,6 +73,8 @@ catalog:
   react-native-audio-api: 0.13.1
   react-native-pulsar: 1.6.1
   tone: 15.1.22
+  verovio: 6.2.0
+  fast-xml-parser: 5.9.3
 
   # backend / cms
   "@supabase/supabase-js": 2.110.2

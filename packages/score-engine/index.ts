@@ -1,3 +1,8 @@
-// @sos/score-engine — client half: ScoreCanvas + playback scheduler (§11.1).
-// UI never touches raw MusicXML or Verovio; it consumes this typed API only.
-export type ScoreEnginePlaceholder = never;
+// @sos/score-engine — client half (§11.1): typed artifact contracts consumed
+// by the canvas + playback layers. UI never touches raw MusicXML or Verovio;
+// derivation lives behind the server-only './derive' entry.
+export type {
+  DerivedScore, DerivedLayout, DerivedPage, DerivedPart,
+  LayoutWidth, PageGeometry, MeasureBox, NoteEvent, TimemapEntry, MappingRule,
+} from './derive/index.ts';
+export { LAYOUT_WIDTHS } from './types.ts';

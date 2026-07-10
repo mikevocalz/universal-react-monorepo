@@ -10,16 +10,20 @@
   },
   "scripts": {
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --conditions react-server --test ./__tests__/*.test.ts"
   },
   "dependencies": {
     "@sos/shared": "workspace:*",
-    "server-only": "catalog:"
+    "server-only": "catalog:",
+    "verovio": "catalog:",
+    "fast-xml-parser": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",
     "eslint": "catalog:",
     "eslint-config-expo": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
   }
 }
