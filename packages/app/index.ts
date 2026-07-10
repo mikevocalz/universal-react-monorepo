@@ -17,3 +17,5 @@ export { useUpcomingEvents, useRsvpEvent, eventsKeys, type EventSummary } from '
 export { ServerIsland, SERVER_FUNCTIONS_ENABLED } from './rsc/ServerIsland';
 export { AboutCard } from './about';
 export { useServerRefresh } from './rsc/use-server-refresh';
+export { CommentsSection, useComments, useAddComment, type CommentEntityType } from './comments';
+export { useFeed, useCreatePost, useReport, type FeedPost } from './feed';

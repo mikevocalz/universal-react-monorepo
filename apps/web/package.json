@@ -25,7 +25,8 @@
     "nextjs-toploader": "catalog:",
     "@sos/navigation": "workspace:*",
     "@tanstack/react-query": "catalog:",
-    "zustand": "catalog:"
+    "zustand": "catalog:",
+    "@tanstack/react-virtual": "catalog:"
   },
   "devDependencies": {
     "@eslint/eslintrc": "catalog:",

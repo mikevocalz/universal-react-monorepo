@@ -50,7 +50,8 @@
     "@tanstack/react-query": "catalog:",
     "zustand": "catalog:",
     "react-native-mmkv": "catalog:",
-    "react-server-dom-webpack": "catalog:"
+    "react-server-dom-webpack": "catalog:",
+    "@legendapp/list": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

@@ -25,7 +25,9 @@
     "@tanstack/react-query": "catalog:",
     "zustand": "catalog:",
     "react-native-mmkv": "catalog:",
-    "server-only": "catalog:"
+    "server-only": "catalog:",
+    "@legendapp/list": "catalog:",
+    "@tanstack/react-virtual": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

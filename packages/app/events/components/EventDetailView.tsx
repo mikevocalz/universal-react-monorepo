@@ -5,6 +5,7 @@ import {
 } from '@sos/ui';
 import { Link } from '@sos/ui/primitives';
 import { eventDateParts } from '../../calendar';
+import { CommentsSection } from '../../comments';
 import type { EventDetail } from '../types/events.types';
 
 export interface EventDetailViewProps {
@@ -105,7 +106,8 @@ export function EventDetailView({
             )}
             <Button title="Add to calendar" variant="ghost" size="sm" onPress={onExportIcs} />
           </View>
-          {/* Shared comments (§3.1 polymorphic domain) mount here in PROMPT-10 */}
+          {/* §3.1 universality: the SAME comments domain that serves posts */}
+          <CommentsSection entityType="event" entityId={event.id} />
         </Container>
       </ScrollView>
 

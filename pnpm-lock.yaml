@@ -21,6 +21,9 @@ catalogs:
     '@expo/vector-icons':
       specifier: ~15.1.1
       version: 15.1.1
+    '@legendapp/list':
+      specifier: 3.3.2
+      version: 3.3.2
     '@legendapp/motion':
       specifier: 2.5.3
       version: 2.5.3
@@ -42,6 +45,9 @@ catalogs:
     '@tanstack/react-query':
       specifier: 5.101.2
       version: 5.101.2
+    '@tanstack/react-virtual':
+      specifier: 3.14.5
+      version: 3.14.5
     '@types/node':
       specifier: ^24.0.0
       version: 24.13.3
@@ -201,6 +207,9 @@ importers:
       '@expo/vector-icons':
         specifier: 'catalog:'
         version: 15.1.1(expo-font@57.0.0)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
+      '@legendapp/list':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
       '@legendapp/motion':
         specifier: 'catalog:'
         version: 2.5.3(nativewind@5.0.0-preview.4(react-native-css@3.0.7(@expo/metro-config@57.0.3(expo@57.0.4)(typescript@6.0.3))(lightningcss@1.30.1)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3))(tailwindcss@4.3.2))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
@@ -422,6 +431,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.101.2(react@19.2.3)
+      '@tanstack/react-virtual':
+        specifier: 'catalog:'
+        version: 3.14.5(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       next:
         specifier: 'catalog:'
         version: 16.2.10(@babel/core@7.28.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -483,6 +495,9 @@ importers:
 
   packages/app:
     dependencies:
+      '@legendapp/list':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
       '@sos/payload':
         specifier: workspace:*
         version: link:../payload
@@ -504,6 +519,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.101.2(react@19.2.3)
+      '@tanstack/react-virtual':
+        specifier: 'catalog:'
+        version: 3.14.5(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react:
         specifier: 19.2.3
         version: 19.2.3
@@ -2139,6 +2157,18 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@legendapp/list@3.3.2':
+    resolution: {integrity: sha512-wAw961e9PjWECXne68IVIWCUgPGrJGJySojEUFuVNICSqXKqzYSN7tA4r7SI3KVquto30Xb7PE+ZgdRZjwsOOQ==}
+    peerDependencies:
+      react: 19.2.3
+      react-dom: '*'
+      react-native: '*'
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+      react-native:
+        optional: true
+
   '@legendapp/motion@2.5.3':
     resolution: {integrity: sha512-IcNiStiK3qG5LaIPLC8fVV0BHIrkf7EY5HfOv3xbuMH0z4D945yaaEDafP5bboHf/uj9XRjTQHVTtZgwpMNlHw==}
     peerDependencies:
@@ -3172,6 +3202,15 @@ packages:
     resolution: {integrity: sha512-seDkr6kzGzX1okaaTtZPtgA688CDPlXUz1C6xSg0ESqn04Vuc8tlrYms1s3de+znBqhPVxFRfpAfUf+6XvfPWg==}
     peerDependencies:
       react: 19.2.3
+
+  '@tanstack/react-virtual@3.14.5':
+    resolution: {integrity: sha512-4EKRXh7zBLkbKbFmG3AUVkircuHd+7OdT1pocJSepxtfBd3qnrJgJ5rtPkRYyo9fmyVb2+pI2xPy5oYvMLQy6A==}
+    peerDependencies:
+      react: 19.2.3
+      react-dom: 19.2.3
+
+  '@tanstack/virtual-core@3.17.3':
+    resolution: {integrity: sha512-8Np/TFELpI0ySuJoVmjvOrQYXH/8sTX0Biv9szhFhY39xOdAAY+smrMxjxOum/ux3eM8MUJQsEJ0/R0UpvC8dw==}
 
   '@testing-library/dom@10.4.1':
     resolution: {integrity: sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg==}
@@ -8447,7 +8486,7 @@ snapshots:
 
   '@expo/dom-webview@55.0.3(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)':
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
 
@@ -8521,7 +8560,7 @@ snapshots:
     dependencies:
       '@expo/dom-webview': 55.0.3(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
       anser: 1.4.10
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
       stacktrace-parser: 0.1.11
@@ -8552,7 +8591,7 @@ snapshots:
       postcss: 8.5.16
       resolve-from: 5.0.0
     optionalDependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -8574,7 +8613,7 @@ snapshots:
     dependencies:
       '@expo/log-box': 57.0.0(@expo/dom-webview@55.0.3)(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
       anser: 1.4.10
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       pretty-format: 29.7.0
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
@@ -8693,7 +8732,7 @@ snapshots:
 
   '@expo/ui@57.0.4(@babel/core@7.28.5)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(expo@57.0.4)(react-dom@19.2.3(react@19.2.3))(react-native-worklets@0.10.0(@babel/core@7.28.5)(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)':
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
       sf-symbols-typescript: 2.2.0
@@ -9046,6 +9085,14 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@legendapp/list@3.3.2(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+      use-sync-external-store: 1.6.0(react@19.2.3)
+    optionalDependencies:
+      react-dom: 19.2.3(react@19.2.3)
+      react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
 
   '@legendapp/motion@2.5.3(nativewind@5.0.0-preview.4(react-native-css@3.0.7(@expo/metro-config@57.0.3(expo@57.0.4)(typescript@6.0.3))(lightningcss@1.30.1)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3))(tailwindcss@4.3.2))(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)':
     dependencies:
@@ -9942,6 +9989,14 @@ snapshots:
       '@tanstack/query-core': 5.101.2
       react: 19.2.3
 
+  '@tanstack/react-virtual@3.14.5(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tanstack/virtual-core': 3.17.3
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
+
+  '@tanstack/virtual-core@3.17.3': {}
+
   '@testing-library/dom@10.4.1':
     dependencies:
       '@babel/code-frame': 7.29.0
@@ -10812,7 +10867,7 @@ snapshots:
       react-refresh: 0.14.2
     optionalDependencies:
       '@babel/runtime': 7.28.6
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -10864,7 +10919,7 @@ snapshots:
       react-refresh: 0.17.0
     optionalDependencies:
       '@babel/runtime': 7.28.6
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -11510,7 +11565,7 @@ snapshots:
       '@next/eslint-plugin-next': 16.2.10
       eslint: 9.34.0(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0))
+      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@9.34.0(jiti@2.7.0))
       eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.34.0(jiti@2.7.0))
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.34.0(jiti@2.7.0))
       eslint-plugin-react: 7.37.5(eslint@9.34.0(jiti@2.7.0))
@@ -11533,7 +11588,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0)):
+  eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0)(eslint@9.34.0(jiti@2.7.0)):
     dependencies:
       '@nolyfill/is-core-module': 1.0.39
       debug: 4.4.3
@@ -11548,29 +11603,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0)(eslint@9.34.0(jiti@2.7.0)):
-    dependencies:
-      '@nolyfill/is-core-module': 1.0.39
-      debug: 4.4.3
-      eslint: 9.34.0(jiti@2.7.0)
-      get-tsconfig: 4.10.1
-      is-bun-module: 2.0.0
-      stable-hash: 0.0.5
-      tinyglobby: 0.2.15
-      unrs-resolver: 1.11.1
-    optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.63.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.34.0(jiti@2.7.0))
-    transitivePeerDependencies:
-      - supports-color
-
-  eslint-module-utils@2.12.1(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0)):
+  eslint-module-utils@2.12.1(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.10.1)(eslint@9.34.0(jiti@2.7.0)):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
       '@typescript-eslint/parser': 8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3)
       eslint: 9.34.0(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0))
+      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@9.34.0(jiti@2.7.0))
     transitivePeerDependencies:
       - supports-color
 
@@ -11605,7 +11645,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 9.34.0(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.9
-      eslint-module-utils: 2.12.1(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0)))(eslint@9.34.0(jiti@2.7.0))
+      eslint-module-utils: 2.12.1(@typescript-eslint/parser@8.48.0(eslint@9.34.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.10.1)(eslint@9.34.0(jiti@2.7.0))
       hasown: 2.0.4
       is-core-module: 2.16.1
       is-glob: 4.0.3
@@ -11817,7 +11857,7 @@ snapshots:
   expo-asset@57.0.3(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)(typescript@6.0.3):
     dependencies:
       '@expo/image-utils': 0.11.1(typescript@6.0.3)
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       expo-constants: 57.0.3(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
@@ -11834,26 +11874,26 @@ snapshots:
   expo-constants@57.0.3(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)):
     dependencies:
       '@expo/env': 2.4.1
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
     transitivePeerDependencies:
       - supports-color
 
   expo-file-system@57.0.0(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)):
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
 
   expo-font@57.0.0(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3):
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       fontfaceobserver: 2.3.0
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
 
   expo-glass-effect@57.0.0(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3):
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
 
@@ -11872,7 +11912,7 @@ snapshots:
 
   expo-keep-awake@57.0.0(expo@57.0.4)(react@19.2.3):
     dependencies:
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       react: 19.2.3
 
   expo-linking@57.0.2(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3):
@@ -12035,7 +12075,7 @@ snapshots:
   expo-symbols@57.0.0(expo-font@57.0.0)(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3):
     dependencies:
       '@expo-google-fonts/material-symbols': 0.4.24
-      expo: 57.0.4(0ae888febc3cf898e1e688eaf12cac33)
+      expo: 57.0.4(2136e925f5f4f8f9abfc62fbbfc07c78)
       expo-font: 57.0.0(expo@57.0.4)(react-native@0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3))(react@19.2.3)
       react: 19.2.3
       react-native: 0.86.0(@babel/core@7.28.5)(@react-native/jest-preset@0.86.0(@babel/core@7.28.5)(react@19.2.3))(@react-native/metro-config@0.86.0(@babel/core@7.28.5))(@types/react@19.2.14)(react@19.2.3)
