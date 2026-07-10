@@ -1,0 +1,36 @@
+{
+  "name": "storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sos/theme": "workspace:*",
+    "@sos/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native-web": "catalog:"
+  },
+  "devDependencies": {
+    "@sos/config": "workspace:*",
+    "@storybook/react-vite": "10.4.6",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^4.5.0",
+    "eslint": "catalog:",
+    "eslint-config-expo": "catalog:",
+    "nativewind": "catalog:",
+    "storybook": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^6.3.5",
+    "vite-plugin-react-native-web": "^2.5.0",
+    "@tailwindcss/postcss": "catalog:",
+    "@storybook/addon-a11y": "10.4.6"
+  }
+}

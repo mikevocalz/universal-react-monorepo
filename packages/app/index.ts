@@ -1,0 +1,18 @@
+// @sos/app — universal business/domain logic (§3.1) and shared screens.
+// Screens live in features/* (Solito pattern); domains are scaffolded via
+// `pnpm gen domain <name>`.
+export { HomeScreen } from './features/home/screen';
+export { EventsScreen } from './features/events/screen';
+export { CommunityScreen } from './features/community/screen';
+export { ProfileScreen } from './features/profile/screen';
+export { SignInScreen } from './features/auth/sign-in/screen';
+export { RegisterScreen } from './features/auth/register/screen';
+export * from './auth';
+export { can, ROLES, type Role, type Permission } from './permissions';
+export { AppQueryProvider, createQueryClient } from './providers/query-provider';
+export { createPersistedStore } from './state/create-persisted-store';
+export { usePreferences } from './settings/store/preferences.store';
+export { useUpcomingEvents, useRsvpEvent, eventsKeys, type EventSummary } from './events';
+export { ServerIsland, SERVER_FUNCTIONS_ENABLED } from './rsc/ServerIsland';
+export { AboutCard } from './about';
+export { useServerRefresh } from './rsc/use-server-refresh';

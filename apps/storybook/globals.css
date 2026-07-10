@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@sos/theme/theme.css';
+
+@source '../../packages/ui';
+@source '../../packages/app/features';

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- transparent-background note mark (adaptive-icon foreground / splash) -->
+  <g fill="#E8761E" transform="translate(112 112) scale(0.78)">
+    <path d="M425 300 L789 252 L789 336 L425 384 Z"/>
+    <rect x="425" y="330" width="34" height="400" rx="8"/>
+    <rect x="755" y="282" width="34" height="400" rx="8"/>
+    <ellipse cx="368" cy="738" rx="98" ry="72" transform="rotate(-16 368 738)"/>
+    <ellipse cx="698" cy="690" rx="98" ry="72" transform="rotate(-16 698 690)"/>
+  </g>
+</svg>

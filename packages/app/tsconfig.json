@@ -1,0 +1,9 @@
+{
+  "extends": "@sos/config/typescript/react-library.json",
+  "compilerOptions": {},
+  "include": [
+    "features/**/*",
+    "index.ts",
+    "nativewind-env.d.ts"
+  ]
+}

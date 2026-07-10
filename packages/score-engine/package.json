@@ -1,0 +1,25 @@
+{
+  "name": "@sos/score-engine",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./derive": "./derive/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sos/shared": "workspace:*",
+    "server-only": "catalog:"
+  },
+  "devDependencies": {
+    "@sos/config": "workspace:*",
+    "eslint": "catalog:",
+    "eslint-config-expo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

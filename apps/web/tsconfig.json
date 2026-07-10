@@ -24,13 +24,10 @@
     ],
     "paths": {
       "@/*": [
-        "./src/*"
+        "./*"
       ]
     },
-    "jsxImportSource": "nativewind",
-    "types": [
-      "nativewind/types"
-    ]
+    "allowImportingTsExtensions": true
   },
   "include": [
     "next-env.d.ts",
@@ -40,6 +37,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next"
   ]
 }

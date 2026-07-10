@@ -3,29 +3,40 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "next start --webpack",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "16.1.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-native-web": "~0.21.1",
-    "ui": "workspace:*"
+    "@sos/shared": "workspace:*",
+    "@sos/ui": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native-web": "catalog:",
+    "zod": "catalog:",
+    "@sos/payload": "workspace:*",
+    "@sos/theme": "workspace:*",
+    "@sos/app": "workspace:*",
+    "solito": "catalog:",
+    "react-native-css": "catalog:",
+    "nextjs-toploader": "catalog:",
+    "@sos/navigation": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "zustand": "catalog:"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.18",
-    "typescript": "^5"
+    "@eslint/eslintrc": "catalog:",
+    "@sos/config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "@tailwindcss/postcss": "catalog:"
   }
 }

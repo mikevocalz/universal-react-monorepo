@@ -1,0 +1,25 @@
+{
+  "name": "@sos/supabase",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./server": "./client/server.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@sos/config": "workspace:*",
+    "eslint": "catalog:",
+    "eslint-config-expo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "catalog:",
+    "@supabase/ssr": "catalog:"
+  }
+}

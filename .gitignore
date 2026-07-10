@@ -13,3 +13,5 @@ dist
 # Claude local
 .claude
 CLAUDE.md
+# Storybook build output
+storybook-static

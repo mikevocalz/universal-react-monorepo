@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@sos/theme/theme.css';
+
+@source '../components';
+@source '../../../packages/ui';
+@source '../../../packages/app/features';
+
+/* SOS-themed scrollbar — token-driven, no plugin */
+html {
+  scrollbar-color: var(--color-burgundy-600) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-burgundy-600);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}

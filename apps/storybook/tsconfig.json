@@ -1,0 +1,14 @@
+{
+  "extends": "@sos/config/typescript/react-library.json",
+  "compilerOptions": {},
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "nativewind-env.d.ts",
+    "css.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "storybook-static"
+  ]
+}

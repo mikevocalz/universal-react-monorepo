@@ -1,0 +1,25 @@
+{
+  "name": "@sos/testing",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test ./*.test.ts"
+  },
+  "devDependencies": {
+    "@sos/config": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-expo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@sos/app": "workspace:*"
+  }
+}

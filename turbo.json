@@ -1,21 +1,50 @@
 {
-    "$schema": "https://turborepo.com/schema.json",
-    "ui": "tui",
-    "tasks": {
-      "build": {
-        "dependsOn": ["^build"],
-        "inputs": ["$TURBO_DEFAULTS$", ".env*"],
-        "outputs": [".next/**", "!.next/cache/**", "dist/**"]
-      },
-      "typecheck": {
-        "dependsOn": ["^typecheck"]
-      },
-      "lint": {
-        "dependsOn": ["^lint"]
-      },
-      "dev": {
-        "persistent": true,
-        "cache": false
-      }
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULTS$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**", "storybook-static/**"]
+    },
+    "@sos/theme#build": {
+      "outputs": ["theme.css"]
+    },
+    "web#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULTS$",
+        ".env*",
+        "../../packages/ui/**",
+        "../../packages/app/**",
+        "../../packages/theme/**",
+        "../../packages/shared/**"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "storybook#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULTS$",
+        "../../packages/ui/**",
+        "../../packages/app/**",
+        "../../packages/theme/**"
+      ],
+      "outputs": ["storybook-static/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULTS$", "../../packages/theme/**"]
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false
     }
   }
+}

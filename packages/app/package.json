@@ -1,0 +1,49 @@
+{
+  "name": "@sos/app",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./features/*": "./features/*",
+    "./permissions": "./permissions/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --config jest-rsc.config.js"
+  },
+  "dependencies": {
+    "@sos/payload": "workspace:*",
+    "@sos/score-engine": "workspace:*",
+    "@sos/shared": "workspace:*",
+    "@sos/supabase": "workspace:*",
+    "@sos/theme": "workspace:*",
+    "@sos/ui": "workspace:*",
+    "solito": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "zustand": "catalog:",
+    "react-native-mmkv": "catalog:",
+    "server-only": "catalog:"
+  },
+  "devDependencies": {
+    "@sos/config": "workspace:*",
+    "eslint": "catalog:",
+    "eslint-config-expo": "catalog:",
+    "typescript": "catalog:",
+    "@types/react": "catalog:",
+    "nativewind": "catalog:",
+    "jest": "catalog:",
+    "jest-expo": "catalog:",
+    "react-server-dom-webpack": "catalog:",
+    "@react-native/jest-preset": "catalog:",
+    "jest-snapshot-prettier": "2.8.8",
+    "babel-preset-expo": "catalog:",
+    "@types/jest": "^29.5.0"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  }
+}

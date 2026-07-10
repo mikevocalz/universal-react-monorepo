@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on committed .env files (§13.2)
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\..*)?$' | grep -v '\.env\.example$'; then
+            echo '::error::.env files must never be committed'; exit 1
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo build typecheck lint
+      - name: Migration packages prove-out (§10)
+        run: pnpm validate:migrations
+      - name: No service-role key in client bundles (§6)
+        run: |
+          if grep -rn "SUPABASE_SERVICE_ROLE_KEY\|service_role" apps/web/.next/static 2>/dev/null; then
+            echo '::error::service-role material leaked into a client bundle'; exit 1
+          fi
+          if grep -rn "SERVICE_ROLE" packages/supabase packages/app --include='*.ts' --include='*.tsx' | grep -v '§6'; then
+            echo '::error::service-role reference outside trusted server code'; exit 1
+          fi
+      - name: expo-doctor
+        working-directory: apps/mobile
+        run: npx expo-doctor
