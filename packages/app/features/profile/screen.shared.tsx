@@ -41,7 +41,9 @@ function NotificationPrefsCard() {
 }
 
 function DownloadsCard() {
-  const entries = useDownloads((s) => Object.values(s.entries));
+  // zustand v5: selectors must return stable refs — derive arrays AFTER selecting
+  const entriesMap = useDownloads((s) => s.entries);
+  const entries = Object.values(entriesMap);
   const usageMb = (storageUsageBytes() / (1024 * 1024)).toFixed(1);
   if (!entries.length) return null;
   return (
