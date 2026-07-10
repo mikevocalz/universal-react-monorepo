@@ -7,6 +7,7 @@ import { useSession } from '../../auth/session';
 import { useSongDetail, SongMasthead, PartTracklist } from '../../songs';
 import { useRecentlyViewed } from '../../resources';
 import { recordDownload } from '../../downloads';
+import { startDownload, useDownloads } from '../../offline';
 import { getSupabase } from '../../auth/repository/client';
 import { playbackService } from '../../player';
 import type { SongPart } from '../../songs';
@@ -15,6 +16,7 @@ import type { SongPart } from '../../songs';
 export function SongDetailScreen({ songId, onOpenPdf }: { songId: string; onOpenPdf?: (url: string) => void }) {
   const session = useSession();
   const song = useSongDetail(songId);
+  const downloaded = useDownloads((st) => st.entries);
   const record = useRecentlyViewed((s) => s.record);
 
   useEffect(() => {
@@ -68,10 +70,26 @@ export function SongDetailScreen({ songId, onOpenPdf }: { songId: string; onOpen
             <PartTracklist
               parts={s.parts}
               memberPart={session.voicePart}
+              downloadedIds={new Set(Object.values(downloaded).filter((d) => d.status === 'done').map((d) => d.entityId))}
               onPlay={play}
-              onDownload={(p) =>
-                void recordDownload(getSupabase(), 'song_part', p.id).catch(() => undefined)
-              }
+              onDownload={(p) => {
+                void recordDownload(getSupabase(), 'song_part', p.id).catch(() => undefined);
+                void startDownload(
+                  {
+                    key: `song_part:${p.id}`,
+                    entityType: 'song_part',
+                    entityId: p.id,
+                    title: `${s.title} — ${p.part}`,
+                  },
+                  // §6: a FRESH signed URL per download = membership re-validation
+                  async () => {
+                    const detail = await song.refetch();
+                    const url = detail.data?.parts.find((x) => x.id === p.id)?.audioUrl;
+                    if (!url) throw new Error('Access revoked or unavailable');
+                    return url;
+                  },
+                );
+              }}
             />
           </View>
         ) : (

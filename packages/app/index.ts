@@ -38,3 +38,5 @@ export { recordDownload } from './downloads';
 export { PartMappingEditor, listMappableVersions, saveMappingRules, logScoreAccess, type DetectedPartShape } from './scores';
 export { useGlobalSearch, useRecentSearches, type SearchResult } from './search';
 export { useDirectory, type DirectoryMember } from './directory';
+export { useDownloads, startDownload, cancelDownload, removeDownload, purgeAllDownloads, storageUsageBytes, usePendingSessions, flushPendingSessions, type DownloadEntry } from './offline';
+export { registerPushToken, wireNotificationDeepLinks, scheduleEventReminder, useNotificationPrefs, NOTIFICATION_KINDS, type NotificationKind } from './notifications';

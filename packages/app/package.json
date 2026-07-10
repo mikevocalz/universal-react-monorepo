@@ -30,7 +30,11 @@
     "@tanstack/react-virtual": "catalog:",
     "react-native-audio-api": "catalog:",
     "expo-video": "catalog:",
-    "@tanstack/react-pacer": "catalog:"
+    "@tanstack/react-pacer": "catalog:",
+    "expo-file-system": "catalog:",
+    "expo-notifications": "catalog:",
+    "expo-device": "catalog:",
+    "expo-network": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

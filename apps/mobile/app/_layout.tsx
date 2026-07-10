@@ -2,8 +2,19 @@ import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SessionProvider } from "@sos/navigation";
-import { AppQueryProvider, PlaybackEngine } from "@sos/app";
+import { useEffect } from "react";
+import { useRouter } from "expo-router";
+import { AppQueryProvider, PlaybackEngine, wireNotificationDeepLinks } from "@sos/app";
 import "../global.css";
+
+function NotificationLinks() {
+  const router = useRouter();
+  useEffect(
+    () => wireNotificationDeepLinks((path) => router.push(path as never)),
+    [router],
+  );
+  return null;
+}
 
 export default function RootLayout() {
   return (

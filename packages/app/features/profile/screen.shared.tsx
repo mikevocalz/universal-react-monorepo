@@ -9,6 +9,61 @@ import { signOut } from '../../auth';
 import { usePreferences } from '../../settings/store/preferences.store';
 import { useRecentlyViewed } from '../../resources';
 import { usePractice } from '../../practice';
+import { useDownloads, removeDownload, storageUsageBytes } from '../../offline';
+import { useNotificationPrefs, NOTIFICATION_KINDS } from '../../notifications';
+
+const KIND_LABEL: Record<string, string> = {
+  event_reminder: 'Event & rehearsal reminders',
+  new_resource: 'New music & resources',
+  announcement: 'Announcements',
+  mention: 'Mentions',
+  comment_reply: 'Comment replies',
+  birthday: 'Birthdays',
+  director_message: 'Director messages',
+  download_complete: 'Download complete',
+};
+
+function NotificationPrefsCard() {
+  const prefs = useNotificationPrefs();
+  return (
+    <Card className="gap-3">
+      <Heading level={2} size="title" className="text-lg">Notifications</Heading>
+      {NOTIFICATION_KINDS.map((kind) => (
+        <Switch
+          key={kind}
+          value={prefs.enabled[kind]}
+          onChange={() => prefs.toggle(kind)}
+          label={KIND_LABEL[kind] ?? kind}
+        />
+      ))}
+    </Card>
+  );
+}
+
+function DownloadsCard() {
+  const entries = useDownloads((s) => Object.values(s.entries));
+  const usageMb = (storageUsageBytes() / (1024 * 1024)).toFixed(1);
+  if (!entries.length) return null;
+  return (
+    <Card className="gap-3">
+      <View className="flex-row items-center justify-between">
+        <Heading level={2} size="title" className="text-lg">Downloads</Heading>
+        <Text variant="caption" tone="muted">{usageMb} MB</Text>
+      </View>
+      {entries.map((e) => (
+        <View key={e.key} className="flex-row items-center gap-3">
+          <View className="flex-1 gap-0.5">
+            <Text numberOfLines={1}>{e.title}</Text>
+            <Text variant="caption" tone="muted">
+              {e.status === 'downloading' ? `${Math.round(e.progress * 100)}%` : e.status}
+            </Text>
+          </View>
+          <Button title="Remove" variant="ghost" size="sm" onPress={() => removeDownload(e.key)} />
+        </View>
+      ))}
+    </Card>
+  );
+}
 
 // §11 Profile: voice part, stats, saved activity, settings, privacy, theme.
 export function ProfileScreen() {
@@ -68,6 +123,9 @@ export function ProfileScreen() {
             changed from the app (§6).
           </Text>
         </Card>
+
+        <NotificationPrefsCard />
+        <DownloadsCard />
 
         <Button title="Sign out" variant="outline"
           onPress={() => void signOut().catch(() => undefined)} />

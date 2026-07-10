@@ -16,12 +16,14 @@ export interface PartTracklistProps {
   parts: SongPart[];
   /** the member's own voice part gets the ● emphasis */
   memberPart?: 'soprano' | 'alto' | 'tenor' | 'bass';
+  /** §11 offline badges */
+  downloadedIds?: Set<string>;
   onPlay: (part: SongPart) => void;
   onDownload?: (part: SongPart) => void;
 }
 
 /** §8: SATB part recordings as a tracklist with per-row play/download. */
-export function PartTracklist({ parts, memberPart, onPlay, onDownload }: PartTracklistProps) {
+export function PartTracklist({ parts, memberPart, downloadedIds, onPlay, onDownload }: PartTracklistProps) {
   return (
     <View className="overflow-hidden rounded-card border border-border bg-surface-raised">
       {parts.map((p, i) => {
@@ -44,6 +46,9 @@ export function PartTracklist({ parts, memberPart, onPlay, onDownload }: PartTra
               <Text className={mine ? 'font-semibold' : ''}>{PART_LABEL[p.part]}</Text>
               {mine ? <VoicePartBadge part={p.part as never} /> : null}
             </View>
+            {downloadedIds?.has(p.id) ? (
+              <Text variant="caption" className="text-ember-600">✓ offline</Text>
+            ) : null}
             <Text variant="caption" tone="muted">{fmt(p.durationSeconds)}</Text>
             {onDownload && p.audioUrl ? (
               <Pressable
