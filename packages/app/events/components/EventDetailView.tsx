@@ -55,7 +55,7 @@ export function EventDetailView({
   const { day, month, time } = eventDateParts(event.startsAt);
   const going = event.rsvpStatus === 'going';
   return (
-    <View className="min-h-screen w-full flex-1">
+    <View className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1">
       <ScrollView className="flex-1">
         <Container width="detail" className="gap-5 py-6 pb-28">
           <View className="flex-row items-center gap-5">

@@ -54,7 +54,8 @@
     "zod": "catalog:",
     "zustand": "catalog:",
     "react-native-audio-api": "catalog:",
-    "react-native-pulsar": "catalog:"
+    "react-native-pulsar": "catalog:",
+    "@shopify/react-native-skia": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

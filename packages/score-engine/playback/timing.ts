@@ -6,7 +6,7 @@
  * Score time (`scoreMs`, from the timemap at notated tempo) maps to audio
  * time via the tempo ratio: audioSeconds = scoreMs / 1000 / ratio.
  */
-import type { TimemapEntry, NoteEvent } from '../derive/notes.ts';
+import type { TimemapEntry, NoteEvent } from '../artifacts.ts';
 
 export interface LoopRange {
   startMs: number;

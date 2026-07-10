@@ -30,7 +30,7 @@ export function VideoScreen({ mediaId }: { mediaId: string }) {
     );
   }
   return (
-    <View className="min-h-screen w-full flex-1 bg-surface">
+    <View className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="detail" className="gap-4 py-6">
         <div className="aspect-video w-full overflow-hidden rounded-card bg-ink-950">
           <video

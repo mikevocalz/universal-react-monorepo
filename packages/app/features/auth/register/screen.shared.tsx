@@ -54,7 +54,7 @@ export function RegisterScreen() {
   };
 
   return (
-    <ScrollView className="min-h-screen w-full flex-1 bg-surface">
+    <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="form" className="gap-4 py-8">
         <View className="items-center gap-1">
           <Heading level={1} size="display-sm">Join SOS Inspires</Heading>

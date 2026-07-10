@@ -28,7 +28,7 @@ export function DocumentsScreen({ onOpenPdf }: { onOpenPdf?: (doc: DocumentItem)
   }
 
   return (
-    <ScrollView className="min-h-screen w-full flex-1 bg-surface">
+    <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="feed" className="gap-5 py-6">
         <Heading level={1} size="display-sm">Documents</Heading>
         {docs.isLoading ? (

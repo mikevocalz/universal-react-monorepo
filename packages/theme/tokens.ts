@@ -105,6 +105,7 @@ export const contentWidths = {
   'content-prose': '65ch',
   'content-detail': '48rem',
   'content-wide': '72rem',
+  'screen-2xl': '96rem',  // outer cap for every screen (user rule)
 } as const;
 
 export const radius = {

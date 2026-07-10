@@ -3,14 +3,8 @@
  * derivation only (trusted tier). String-surgery keeps MusicXML untouched
  * except for removals, so verovio sees exactly what the publisher wrote.
  */
-export interface MappingRule {
-  partId: string;
-  /** undefined = whole part */
-  voice?: number;
-  /** undefined = all staves of the part */
-  staff?: number;
-  target: 'soprano' | 'alto' | 'tenor' | 'bass' | 'piano' | 'solo' | 'ignore';
-}
+import type { MappingRule } from '../artifacts.ts';
+export type { MappingRule } from '../artifacts.ts';
 
 const partBlockRe = (partId: string) =>
   new RegExp(`<part id="${partId}">[\\s\\S]*?</part>`, 'g');

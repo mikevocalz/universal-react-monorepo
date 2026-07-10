@@ -1,23 +1,8 @@
 /** Per-part note events: timemap timing joined with MEI pitch data (§11.1). */
 import { XMLParser } from 'fast-xml-parser';
 
-export interface TimemapEntry {
-  tstamp: number;
-  qstamp: number;
-  tempo?: number;
-  measureOn?: string;
-  on?: string[];
-  off?: string[];
-}
-
-export interface NoteEvent {
-  id: string;
-  midi: number;
-  /** ms at the score's notated tempo */
-  onMs: number;
-  offMs: number;
-  measureId: string;
-}
+import type { TimemapEntry, NoteEvent } from '../artifacts.ts';
+export type { TimemapEntry, NoteEvent } from '../artifacts.ts';
 
 const STEP_TO_SEMITONE: Record<string, number> = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
 

@@ -7,7 +7,9 @@
   "exports": {
     ".": "./index.ts",
     "./derive": "./derive/index.ts",
-    "./playback": "./playback/index.ts"
+    "./playback": "./playback/index.ts",
+    "./canvas": "./canvas/ScoreCanvas.tsx",
+    "./web-view": "./canvas/WebScoreView.tsx"
   },
   "scripts": {
     "lint": "eslint",
@@ -18,7 +20,8 @@
     "@sos/shared": "workspace:*",
     "server-only": "catalog:",
     "verovio": "catalog:",
-    "fast-xml-parser": "catalog:"
+    "fast-xml-parser": "catalog:",
+    "@shopify/react-native-skia": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",
@@ -26,5 +29,9 @@
     "eslint-config-expo": "catalog:",
     "typescript": "catalog:",
     "@types/node": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
   }
 }

@@ -18,7 +18,7 @@ export function HomeScreen() {
   const rsvp = useRsvpEvent();
 
   return (
-    <Main className="min-h-screen w-full flex-1 bg-surface py-8">
+    <Main className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface py-8">
       <Container width="feed" className="gap-6">
         <View className="gap-0.5">
           <Heading level={1} size="display-sm">

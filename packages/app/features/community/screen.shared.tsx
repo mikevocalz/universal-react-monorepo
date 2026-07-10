@@ -128,7 +128,7 @@ export function CommunityScreen() {
   );
 
   return (
-    <View className="min-h-screen w-full flex-1 bg-surface">
+    <View className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="feed" className="flex-1 py-6">
         {feed.isLoading ? (
           <View className="gap-3">

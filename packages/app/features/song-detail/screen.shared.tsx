@@ -58,7 +58,7 @@ export function SongDetailScreen({ songId, onOpenPdf }: { songId: string; onOpen
   };
 
   return (
-    <ScrollView className="min-h-screen w-full flex-1 bg-surface">
+    <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="detail" className="gap-6 py-8">
         <SongMasthead song={s} />
 

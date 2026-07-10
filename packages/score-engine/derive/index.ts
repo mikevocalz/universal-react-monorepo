@@ -19,27 +19,12 @@ export { detectParts, type DetectedPart } from '../musicxml/detect.ts';
 export { LAYOUT_WIDTHS, type LayoutWidth } from '../types.ts';
 import { LAYOUT_WIDTHS, type LayoutWidth } from '../types.ts';
 
-export interface DerivedPage {
-  svg: string;
-  geometry: PageGeometry;
-}
-
-export interface DerivedLayout {
-  width: LayoutWidth;
-  pages: DerivedPage[];
-}
-
-export interface DerivedPart {
-  target: MappingRule['target'];
-  noteEvents: NoteEvent[];
-}
-
-export interface DerivedScore {
-  layouts: DerivedLayout[];
-  timemap: TimemapEntry[];
-  parts: DerivedPart[];
-  warnings: string[];
-}
+export type {
+  DerivedScore, DerivedLayout, DerivedPage, DerivedPart,
+} from '../artifacts.ts';
+import type {
+  DerivedScore, DerivedLayout, DerivedPage, DerivedPart,
+} from '../artifacts.ts';
 
 let toolkitPromise: Promise<VerovioToolkit> | null = null;
 async function getToolkit(): Promise<VerovioToolkit> {

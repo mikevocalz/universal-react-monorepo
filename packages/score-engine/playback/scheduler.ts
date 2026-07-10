@@ -9,7 +9,7 @@
  * measure-range loops; count-in; metronome. The cursor NEVER runs on a JS
  * timer — callers read `currentScoreMs()` off the audio clock.
  */
-import type { NoteEvent, TimemapEntry } from '../derive/notes.ts';
+import type { NoteEvent, TimemapEntry } from '../artifacts.ts';
 import {
   buildSchedule, buildCountIn, midiToFrequency,
   audioSecondsToScoreMs, scoreMsToAudioSeconds, measureAtAudioTime, type LoopRange,

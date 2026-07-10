@@ -11,6 +11,7 @@ export { ErrorScreen } from './features/error/screen';
 export { SongDetailScreen } from './features/song-detail/screen';
 export { ResourcesScreen } from './features/resources/screen';
 export { DocumentsScreen } from './features/documents/screen';
+export { PracticeScreen } from './features/practice/screen';
 export { ProfileScreen } from './features/profile/screen';
 export { SignInScreen } from './features/auth/sign-in/screen';
 export { RegisterScreen } from './features/auth/register/screen';

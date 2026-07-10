@@ -30,7 +30,7 @@ export function SignInScreen() {
   };
 
   return (
-    <View className="min-h-screen w-full flex-1 items-center justify-center bg-surface p-6">
+    <View className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 items-center justify-center bg-surface p-6">
       <Container width="form" className="gap-5">
         <View className="items-center gap-1">
           <Heading level={1} size="display-sm">Welcome back</Heading>

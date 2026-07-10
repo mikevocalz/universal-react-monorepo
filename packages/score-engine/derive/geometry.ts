@@ -1,17 +1,7 @@
 /** Measure geometry from flattened SVG: bbox per measure id, page-normalized. */
 
-export interface MeasureBox {
-  measureId: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-export interface PageGeometry {
-  viewBox: { width: number; height: number };
-  measures: MeasureBox[];
-}
+import type { PageGeometry, MeasureBox } from '../artifacts.ts';
+export type { PageGeometry, MeasureBox } from '../artifacts.ts';
 
 const NUM_RE = /-?\d+(?:\.\d+)?/g;
 

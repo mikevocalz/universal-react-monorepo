@@ -31,7 +31,7 @@ export function MediaScreen({ onOpenVideo }: { onOpenVideo?: (id: string) => voi
   };
 
   return (
-    <ScrollView className="min-h-screen w-full flex-1 bg-surface">
+    <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="wide" className="gap-6 py-6">
         <Heading level={1} size="display-sm">Media</Heading>
         {library.isLoading ? (
