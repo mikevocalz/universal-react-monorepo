@@ -452,6 +452,9 @@ importers:
       '@sos/payload':
         specifier: workspace:*
         version: link:../../packages/payload
+      '@sos/score-engine':
+        specifier: workspace:*
+        version: link:../../packages/score-engine
       '@sos/shared':
         specifier: workspace:*
         version: link:../../packages/shared

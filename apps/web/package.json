@@ -27,7 +27,8 @@
     "@tanstack/react-query": "catalog:",
     "zustand": "catalog:",
     "@tanstack/react-virtual": "catalog:",
-    "@shopify/react-native-skia": "catalog:"
+    "@shopify/react-native-skia": "catalog:",
+    "@sos/score-engine": "workspace:*"
   },
   "devDependencies": {
     "@eslint/eslintrc": "catalog:",

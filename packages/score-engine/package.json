@@ -9,7 +9,9 @@
     "./derive": "./derive/index.ts",
     "./playback": "./playback/index.ts",
     "./canvas": "./canvas/ScoreCanvas.tsx",
-    "./web-view": "./canvas/WebScoreView.tsx"
+    "./web-view": "./canvas/WebScoreView.tsx",
+    "./fixtures": "./fixtures/generate.ts",
+    "./musicxml": "./musicxml/index.ts"
   },
   "scripts": {
     "lint": "eslint",

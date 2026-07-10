@@ -33,3 +33,4 @@ export { useResourceFolders, useFolderItems, useRecentlyViewed, type ResourceFol
 export { useDocuments, type DocumentItem } from './documents';
 export { toggleFavorite, listFavorites, type FavoriteEntityType } from './favorites';
 export { recordDownload } from './downloads';
+export { PartMappingEditor, listMappableVersions, saveMappingRules, logScoreAccess, type DetectedPartShape } from './scores';

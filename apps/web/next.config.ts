@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     '@sos/ui',
     '@sos/app',
     '@sos/navigation',
+    '@sos/score-engine',
     '@expo/html-elements',
     'expo-image',
     'expo-modules-core',
