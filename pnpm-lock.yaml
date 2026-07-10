@@ -630,6 +630,9 @@ importers:
       '@sos/shared':
         specifier: workspace:*
         version: link:../shared
+      '@sos/ui':
+        specifier: workspace:*
+        version: link:../ui
       react:
         specifier: 19.2.3
         version: 19.2.3
@@ -736,6 +739,9 @@ importers:
       '@sos/app':
         specifier: workspace:*
         version: link:../app
+      '@sos/supabase':
+        specifier: workspace:*
+        version: link:../supabase
     devDependencies:
       '@sos/config':
         specifier: workspace:*

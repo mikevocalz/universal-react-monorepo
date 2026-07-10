@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "@sos/app": "workspace:*",
-    "@sos/shared": "workspace:*"
+    "@sos/shared": "workspace:*",
+    "@sos/ui": "workspace:*"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",

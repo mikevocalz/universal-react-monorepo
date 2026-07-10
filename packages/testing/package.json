@@ -20,6 +20,7 @@
     "typescript": "catalog:"
   },
   "dependencies": {
-    "@sos/app": "workspace:*"
+    "@sos/app": "workspace:*",
+    "@sos/supabase": "workspace:*"
   }
 }

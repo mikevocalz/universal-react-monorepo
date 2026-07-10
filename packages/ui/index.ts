@@ -61,3 +61,4 @@ export { MemberCard, type MemberCardProps } from './MemberCard';
 export { MiniAudioPlayer, type MiniAudioPlayerProps } from './MiniAudioPlayer';
 export { AudioPlayer, type AudioPlayerProps } from './AudioPlayer';
 export { VideoPlayer, type VideoPlayerProps } from './VideoPlayer';
+export { useSizeClass, type SizeClass } from './use-size-class';

@@ -22,6 +22,8 @@ function useDrawerGroups() {
     community: '/(drawer)/(tabs)/community',
     profile: '/(drawer)/(tabs)/profile',
     media: '/(drawer)/media',
+    resources: '/(drawer)/resources',
+    documents: '/(drawer)/documents',
   };
 
   const item = (key: RouteKey) => {

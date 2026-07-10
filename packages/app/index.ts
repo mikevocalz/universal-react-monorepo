@@ -8,6 +8,9 @@ export { CommunityScreen } from './features/community/screen';
 export { MediaScreen } from './features/media/screen';
 export { VideoScreen } from './features/video/screen';
 export { ErrorScreen } from './features/error/screen';
+export { SongDetailScreen } from './features/song-detail/screen';
+export { ResourcesScreen } from './features/resources/screen';
+export { DocumentsScreen } from './features/documents/screen';
 export { ProfileScreen } from './features/profile/screen';
 export { SignInScreen } from './features/auth/sign-in/screen';
 export { RegisterScreen } from './features/auth/register/screen';
@@ -24,3 +27,8 @@ export { CommentsSection, useComments, useAddComment, type CommentEntityType } f
 export { useFeed, useCreatePost, useReport, type FeedPost } from './feed';
 export { usePlayerStore, playbackService, PlaybackEngine, MiniPlayerDock, ExpandedPlayer, registerFocusHandler, requestAudioFocus, releaseAudioFocus, getAudioFocusOwner, type PlayerTrack, type AudioFocusOwner } from './player';
 export { useMediaLibrary, filterForPublicSurface, type MediaItem } from './media';
+export { useSongs, useSongDetail, type SongDetail, type SongSummary } from './songs';
+export { useResourceFolders, useFolderItems, useRecentlyViewed, type ResourceFolder, type ResourceItem } from './resources';
+export { useDocuments, type DocumentItem } from './documents';
+export { toggleFavorite, listFavorites, type FavoriteEntityType } from './favorites';
+export { recordDownload } from './downloads';
