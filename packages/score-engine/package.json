@@ -6,7 +6,8 @@
   "types": "./index.ts",
   "exports": {
     ".": "./index.ts",
-    "./derive": "./derive/index.ts"
+    "./derive": "./derive/index.ts",
+    "./playback": "./playback/index.ts"
   },
   "scripts": {
     "lint": "eslint",
