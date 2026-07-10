@@ -42,7 +42,7 @@ catalog:
   "@expo/ui": 57.0.4
 
   # web
-  next: 16.2.10
+  next: 16.3.0-preview.5
   nextjs-toploader: 3.9.17
 
   # styling (NativeWind 5 preview + Tailwind 4 land in the theme pass)
@@ -86,7 +86,7 @@ catalog:
   "@types/react-dom": ^19.2.0
   eslint: ^9.25.0
   eslint-config-expo: ~57.0.0
-  eslint-config-next: 16.2.10
+  eslint-config-next: 16.3.0-preview.5
   "@eslint/eslintrc": ^3.3.0
   prettier: ^3.6.0
   storybook: 10.4.6

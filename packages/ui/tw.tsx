@@ -8,6 +8,7 @@
  * Wrappers are written per-component (not via a generic helper): useCssElement's
  * prop-mapping type collapses TS when generically abstracted.
  */
+import './rn-globals-shim';
 import React from 'react';
 import type { Role } from 'react-native';
 import { useCssElement } from 'react-native-css';

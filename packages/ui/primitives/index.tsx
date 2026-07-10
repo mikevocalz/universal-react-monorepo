@@ -7,6 +7,7 @@
  * Internal navigation uses solito/link in screens — the Link here is the
  * semantic anchor primitive (external/document links).
  */
+import '../rn-globals-shim';
 import React from 'react';
 import {
   View as RNView,

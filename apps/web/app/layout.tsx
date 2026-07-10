@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import NextTopLoader from "nextjs-toploader";
 import { fraunces, inter } from "./fonts";
 import "./rn-globals";
@@ -14,19 +13,23 @@ export const metadata: Metadata = {
     "A Harlem-based inspirational choir serving the world community through music — to uplift, inspire, serve, educate and entertain.",
 };
 
-export default async function RootLayout({
+// §PROMPT-2 zero-flash theme override — inline script sets data-theme before
+// first paint, keeping the root layout static/cacheable (16.3 cacheComponents:
+// a cookies() read here would make every route a blocking navigation).
+const THEME_SCRIPT =
+  "try{var m=document.cookie.match(/(?:^|; )sos-theme=(light|dark)/);" +
+  "if(m)document.documentElement.setAttribute('data-theme',m[1]);}catch(e){}";
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // §PROMPT-2: user theme override, server-rendered for zero flash.
-  const theme = (await cookies()).get("sos-theme")?.value;
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${inter.variable}`}
-      {...(theme === "light" || theme === "dark" ? { "data-theme": theme } : {})}
-    >
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col font-sans">
         <NextTopLoader color="var(--color-accent)" height={3} showSpinner={false} />
         {children}
