@@ -34,14 +34,14 @@ const columns = [
 // Hex values here are temporary — PROMPT-2 replaces them with @sos/theme tokens.
 export function Footer() {
   return (
-    <footer className="mt-auto bg-burgundy-900 text-neutral-200">
+    <footer className="mt-auto bg-burgundy-900 text-ink-200">
       <div className="max-w-5xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <Image src="/logo.svg" alt="" width={40} height={40} />
             <span className="text-lg font-semibold text-white">Songs of Solomon</span>
           </div>
-          <p className="text-sm leading-relaxed text-neutral-400">
+          <p className="text-sm leading-relaxed text-ink-400">
             An inspirational ensemble rooted in Harlem since 2001 — to uplift,
             inspire, serve, educate and entertain.
           </p>
@@ -57,7 +57,7 @@ export function Footer() {
                 key={l.label}
                 href={l.href}
                 {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-                className="text-sm text-neutral-300 transition-colors hover:text-white"
+                className="text-sm text-ink-300 transition-colors hover:text-ink-50"
               >
                 {l.label}
               </Link>
@@ -68,10 +68,10 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col items-center gap-1 text-center">
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-ink-400">
             Songs of Solomon: An Inspirational Ensemble — Harlem, NY. Est. 2001.
           </p>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-ink-500">
             Founded by Bishop Chantel Renee Wright.
           </p>
         </div>

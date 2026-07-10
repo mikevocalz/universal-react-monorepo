@@ -40,8 +40,10 @@ export const View = (props: React.ComponentProps<typeof RNView> & CN) =>
   useCssElement(RNView, props, { className: 'style' });
 View.displayName = 'CSS(View)';
 
-export const Text = (props: React.ComponentProps<typeof RNText> & CN) =>
-  useCssElement(RNText, props, { className: 'style' });
+// RNW's Text defaults to black regardless of theme — the token default makes
+// every text node adapt; explicit text-* classes still override (later in class list).
+export const Text = ({ className, ...props }: React.ComponentProps<typeof RNText> & CN) =>
+  useCssElement(RNText, { className: `text-text ${className ?? ''}`, ...props }, { className: 'style' });
 Text.displayName = 'CSS(Text)';
 
 export const Pressable = (props: React.ComponentProps<typeof RNPressable> & CN) =>
@@ -88,22 +90,22 @@ export const Footer = (props: React.ComponentProps<typeof EFooter> & CN) =>
   useCssElement(EFooter, props, { className: 'style' });
 Footer.displayName = 'CSS(Footer)';
 
-export const H1 = (props: React.ComponentProps<typeof EH1> & CN) =>
-  useCssElement(EH1, props, { className: 'style' });
+export const H1 = ({ className, ...props }: React.ComponentProps<typeof EH1> & CN) =>
+  useCssElement(EH1, { className: `text-text ${className ?? ''}`, ...props }, { className: 'style' });
 H1.displayName = 'CSS(H1)';
 
-export const H2 = (props: React.ComponentProps<typeof EH2> & CN) =>
-  useCssElement(EH2, props, { className: 'style' });
+export const H2 = ({ className, ...props }: React.ComponentProps<typeof EH2> & CN) =>
+  useCssElement(EH2, { className: `text-text ${className ?? ''}`, ...props }, { className: 'style' });
 H2.displayName = 'CSS(H2)';
 
-export const H3 = (props: React.ComponentProps<typeof EH3> & CN) =>
-  useCssElement(EH3, props, { className: 'style' });
+export const H3 = ({ className, ...props }: React.ComponentProps<typeof EH3> & CN) =>
+  useCssElement(EH3, { className: `text-text ${className ?? ''}`, ...props }, { className: 'style' });
 H3.displayName = 'CSS(H3)';
 
 // RNW maps role="paragraph" to a real <p>; RN's Role type lags behind, hence the cast.
 const PWithRole = (props: React.ComponentProps<typeof EP>) => (
   <EP role={'paragraph' as Role} {...props} />
 );
-export const P = (props: React.ComponentProps<typeof EP> & CN) =>
-  useCssElement(PWithRole, props, { className: 'style' });
+export const P = ({ className, ...props }: React.ComponentProps<typeof EP> & CN) =>
+  useCssElement(PWithRole, { className: `text-text ${className ?? ''}`, ...props }, { className: 'style' });
 P.displayName = 'CSS(P)';

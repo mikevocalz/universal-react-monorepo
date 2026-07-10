@@ -1,14 +1,21 @@
 /**
  * RN globals for web bundlers (Turbopack has no DefinePlugin): transpiled RN
- * packages (@expo/html-elements etc.) read __DEV__ at module scope. Imported
- * FIRST by tw.tsx/primitives so ordering holds for every entry point (Next
- * error/not-found boundaries evaluate outside the root layout's graph).
- * Native already defines __DEV__; the guard makes this a no-op there.
+ * packages read __DEV__ and process.env.EXPO_OS at module scope (babel-preset-
+ * expo inlines these on native; the web bundler does not). Imported FIRST by
+ * tw.tsx/primitives so ordering holds for every entry point.
  */
-declare const globalThis: Record<string, unknown>;
-declare const process: { env: Record<string, string | undefined> };
+declare const globalThis: Record<string, any>;
+
 if (typeof globalThis.__DEV__ === 'undefined') {
   globalThis.__DEV__ =
-    typeof process !== 'undefined' ? process.env.NODE_ENV !== 'production' : false;
+    typeof globalThis.process !== 'undefined'
+      ? globalThis.process.env?.NODE_ENV !== 'production'
+      : false;
 }
+
+// expo-modules (expo-image etc.) read process.env.EXPO_OS at module scope
+globalThis.process ??= { env: {} };
+globalThis.process.env ??= {};
+// SSR and browser both: outside Metro nothing inlines this, so define it.
+globalThis.process.env.EXPO_OS ??= 'web';
 export {};
