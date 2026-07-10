@@ -1,5 +1,6 @@
 'use client';
 import { tv } from 'tailwind-variants';
+import { haptics } from './haptics';
 import { Switch as RNSwitch } from 'react-native';
 // ONE allowed non-className styling exception: RN Switch has no className
 // styling surface, so trackColor/thumbColor come straight from @sos/theme
@@ -28,7 +29,7 @@ export function Switch({ value, onChange, label, disabled, className }: SwitchPr
       <Text>{label}</Text>
       <RNSwitch
         value={value}
-        onValueChange={disabled ? undefined : onChange}
+        onValueChange={disabled ? undefined : (v: boolean) => { haptics.selection(); onChange(v); }}
         disabled={disabled}
         aria-label={label}
         accessibilityState={{ checked: value, disabled: !!disabled }}

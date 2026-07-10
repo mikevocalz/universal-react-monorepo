@@ -1,5 +1,6 @@
 'use client';
 import { tv } from 'tailwind-variants';
+import { haptics } from './haptics';
 import { View, Text, Pressable } from './tw';
 
 const checkbox = tv({
@@ -36,7 +37,7 @@ export function Checkbox({ checked, onChange, label, disabled, className }: Chec
       aria-label={label}
       aria-disabled={disabled}
       accessibilityState={{ checked, disabled: !!disabled }}
-      onPress={disabled ? undefined : () => onChange(!checked)}
+      onPress={disabled ? undefined : () => { haptics.selection(); onChange(!checked); }}
       className={s.root({ className })}
     >
       <View className={s.box()}>

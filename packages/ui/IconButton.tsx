@@ -1,5 +1,6 @@
 'use client';
 import { tv, type VariantProps } from 'tailwind-variants';
+import { haptics } from './haptics';
 import { Button as PrimitiveButton } from './primitives';
 
 // Press feedback: §8 ladder rung 1 — active-state opacity via NW5 transitions;
@@ -34,7 +35,7 @@ export function IconButton({
 }: IconButtonProps) {
   return (
     <PrimitiveButton
-      onPress={disabled ? undefined : onPress}
+      onPress={disabled ? undefined : () => { haptics.tap(); onPress?.(); }}
       aria-disabled={disabled}
       accessibilityState={{ disabled: !!disabled }}
       className={iconButton({ variant, size, disabled, className })}

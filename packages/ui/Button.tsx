@@ -3,6 +3,7 @@ import { tv, type VariantProps } from 'tailwind-variants';
 import { ActivityIndicator } from 'react-native';
 import { Button as PrimitiveButton } from './primitives';
 import { Text } from './tw';
+import { haptics } from './haptics';
 
 // Press feedback: §8 ladder rung 1 — simple active-state opacity/scale via
 // NW5 transitions; respects reduced motion (motion-reduce kills transitions).
@@ -44,7 +45,7 @@ export function Button({
   const { root, label } = button({ variant, size, disabled: disabled || loading, fullWidth });
   return (
     <PrimitiveButton
-      onPress={disabled || loading ? undefined : onPress}
+      onPress={disabled || loading ? undefined : () => { haptics.tap(); onPress?.(); }}
       aria-disabled={disabled || loading}
       className={root({ className })}
       {...a11y}
