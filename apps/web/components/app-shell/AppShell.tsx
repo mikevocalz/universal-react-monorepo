@@ -61,7 +61,90 @@ function RailItem({ k, expanded }: { k: RouteKey; expanded: boolean }) {
   );
 }
 
+/** Not-the-usual hamburger: three staggered staff lines (reads as music),
+ *  morphing into a close mark when open. */
+function StaffMenuButton({ open, onPress }: { open: boolean; onPress: () => void }) {
+  const bar = 'block h-[2.5px] rounded-full bg-text transition-all duration-slow motion-reduce:transition-none';
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      aria-label={open ? 'Close menu' : 'Open menu'}
+      aria-expanded={open}
+      className="flex h-11 w-11 flex-col items-end justify-center gap-[5px] pr-1"
+    >
+      <span className={`${bar} ${open ? 'w-6 translate-y-[7.5px] rotate-45' : 'w-6'}`} />
+      <span className={`${bar} ${open ? 'w-6 opacity-0' : 'w-4'}`} />
+      <span className={`${bar} ${open ? 'w-6 -translate-y-[7.5px] -rotate-45' : 'w-5'}`} />
+    </button>
+  );
+}
+
+function SlideOverMenu({
+  open, onClose, items, director,
+}: {
+  open: boolean;
+  onClose: () => void;
+  items: RouteKey[];
+  director: RouteKey[];
+}) {
+  const pathname = usePathname();
+  return (
+    <div
+      aria-hidden={!open}
+      className={`fixed inset-0 z-[60] transition-opacity duration-slow motion-reduce:transition-none ${
+        open ? 'opacity-100' : 'pointer-events-none opacity-0'
+      }`}
+    >
+      <button aria-label="Close menu" onClick={onClose} className="absolute inset-0 bg-ink-950/60" />
+      <nav
+        aria-label="Menu"
+        className={`absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col gap-1 overflow-y-auto bg-surface-raised p-5 pt-16 shadow-overlay transition-transform duration-slow motion-reduce:transition-none ${
+          open ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        {items.map((k) => {
+          const meta: RouteMetadata = routes[k];
+          const path = k === 'songs' ? '/practice' : meta.path;
+          const active = pathname.startsWith(path);
+          return (
+            <Link
+              key={k}
+              href={path}
+              onClick={onClose}
+              className={`flex items-center gap-3 rounded-full px-4 py-2.5 ${
+                active ? 'bg-surface-sunken font-semibold text-primary' : 'text-text-muted'
+              }`}
+            >
+              <span aria-hidden className="w-6 text-center text-lg">{GLYPH[k] ?? '·'}</span>
+              <span>{meta.title}</span>
+            </Link>
+          );
+        })}
+        {director.length ? (
+          <>
+            <div className="px-4 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-text-muted">
+              Director
+            </div>
+            {director.map((k) => {
+              const meta: RouteMetadata = routes[k];
+              return (
+                <Link key={k} href={meta.path} onClick={onClose}
+                  className="flex items-center gap-3 rounded-full px-4 py-2.5 text-text-muted">
+                  <span aria-hidden className="w-6 text-center text-lg">{GLYPH[k] ?? '·'}</span>
+                  <span>{meta.title}</span>
+                </Link>
+              );
+            })}
+          </>
+        ) : null}
+      </nav>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const width = useWidth();
   const session = useSession();
   const phone = width < 768;
@@ -85,8 +168,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Image src="/logo.svg" alt="" width={26} height={26} />
             SOS Inspires
           </Link>
-          <Link href="/search" aria-label="Search" className="text-lg text-text-muted">🔍</Link>
+          <div className="flex items-center gap-1">
+            <Link href="/search" aria-label="Search" className="px-2 text-lg text-text-muted">🔍</Link>
+            <StaffMenuButton open={menuOpen} onPress={() => setMenuOpen((v) => !v)} />
+          </div>
         </header>
+        <SlideOverMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          items={railItems}
+          director={director}
+        />
         <div className="flex min-h-0 flex-1 flex-col pb-16 [&>*]:flex-1">{children}</div>
         <nav
           aria-label="Primary"
