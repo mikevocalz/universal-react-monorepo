@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { SessionProvider } from '@sos/navigation';
 import { AppQueryProvider } from '@sos/app';
-import { MemberNav } from '../../components/app-shell/MemberNav';
+import { AppShell } from '../../components/app-shell/AppShell';
 import { PlayerDock } from '../../components/app-shell/PlayerDock';
 
 // Member surfaces — never indexed (§1.1).
@@ -14,12 +14,10 @@ export default function AppLayout({ children }: Readonly<{ children: React.React
   return (
     <SessionProvider>
       <AppQueryProvider>
-        {/* usePathname is a dynamic client hook — Suspense keeps the shell instant (16.3) */}
-        <Suspense fallback={<div className="h-14 border-b border-border bg-surface-raised" />}>
-          <MemberNav />
+        {/* usePathname is a dynamic client hook — Suspense keeps shells instant (16.3) */}
+        <Suspense fallback={<div className="min-h-dvh" />}>
+          <AppShell>{children}</AppShell>
         </Suspense>
-        {/* full-height rule: children stretch even against RNW's flex-grow:0 */}
-        <div className="flex min-h-0 flex-1 flex-col [&>*]:flex-1">{children}</div>
         <PlayerDock />
       </AppQueryProvider>
     </SessionProvider>
