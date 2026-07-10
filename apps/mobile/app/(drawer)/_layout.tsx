@@ -25,6 +25,8 @@ function useDrawerGroups() {
     resources: '/(drawer)/resources',
     documents: '/(drawer)/documents',
     songs: '/(drawer)/practice',
+    search: '/(drawer)/search',
+    directory: '/(drawer)/directory',
   };
 
   const item = (key: RouteKey) => {

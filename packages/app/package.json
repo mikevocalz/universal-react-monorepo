@@ -29,7 +29,8 @@
     "@legendapp/list": "catalog:",
     "@tanstack/react-virtual": "catalog:",
     "react-native-audio-api": "catalog:",
-    "expo-video": "catalog:"
+    "expo-video": "catalog:",
+    "@tanstack/react-pacer": "catalog:"
   },
   "devDependencies": {
     "@sos/config": "workspace:*",
