@@ -29,6 +29,24 @@ export default function RootLayout({
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "PerformingGroup",
+              name: "Songs of Solomon: An Inspirational Ensemble",
+              foundingDate: "2001",
+              founder: { "@type": "Person", name: "Chantel Renee Wright" },
+              foundingLocation: "Harlem, New York",
+              url: "https://www.sosinspires.org",
+              sameAs: [
+                "https://www.instagram.com/sosinspires/",
+                "https://www.facebook.com/sosinspires",
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col font-sans">
         <NextTopLoader color="var(--color-accent)" height={3} showSpinner={false} />

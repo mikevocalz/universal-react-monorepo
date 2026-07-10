@@ -44,6 +44,7 @@ catalog:
   # web
   next: 16.3.0-preview.5
   nextjs-toploader: 3.9.17
+  gsap: 3.15.0
 
   # styling (NativeWind 5 preview + Tailwind 4 land in the theme pass)
   nativewind: 5.0.0-preview.4

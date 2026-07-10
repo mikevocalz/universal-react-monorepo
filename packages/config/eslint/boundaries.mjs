@@ -4,6 +4,14 @@
  * or `boundaries(FORBID_DOMAIN_FROM_UI)` etc. for stricter packages.
  */
 
+// GSAP is landing-page-only (§8.1) — never in packages/* or member surfaces.
+export const FORBID_GSAP = [
+  {
+    group: ['gsap', 'gsap/*'],
+    message: 'GSAP is scoped to the (site) landing only (§8.1).',
+  },
+];
+
 // Backend SDKs are only touched through @sos/supabase / @sos/payload,
 // and only from repositories inside packages/app/<domain>.
 export const FORBID_BACKEND_DIRECT = [
