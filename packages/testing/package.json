@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@sos/app": "workspace:*",
-    "@sos/supabase": "workspace:*"
+    "@sos/supabase": "workspace:*",
+    "@sos/theme": "workspace:*"
   }
 }

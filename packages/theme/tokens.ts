@@ -74,7 +74,7 @@ export const semantic = {
   'on-accent': { light: palette.ink[950], dark: palette.ink[950] },
   border: { light: palette.ink[200], dark: palette.ink[800] },
   'border-strong': { light: palette.ink[300], dark: palette.ink[700] },
-  focus: { light: palette.ember[500], dark: palette.ember[400] },
+  focus: { light: palette.ember[700], dark: palette.ember[400] }, // ember-500 fails 3:1 on light surface (contrast audit)
   danger: { light: '#B3261E', dark: '#F2B8B5' },
   'on-danger': { light: palette.white, dark: '#601410' },
 } as const;

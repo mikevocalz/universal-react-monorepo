@@ -1,9 +1,8 @@
-import { Stack } from "expo-router";
+import { useEffect } from "react";
+import { Stack, useRouter } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SessionProvider } from "@sos/navigation";
-import { useEffect } from "react";
-import { useRouter } from "expo-router";
 import { AppQueryProvider, PlaybackEngine, wireNotificationDeepLinks } from "@sos/app";
 import "../global.css";
 
@@ -22,10 +21,12 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <SessionProvider>
           <AppQueryProvider>
-          <Stack>
-            <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-            <Stack.Screen name="+not-found" options={{ headerShown: false }} />
-          </Stack>
+            <PlaybackEngine />
+            <NotificationLinks />
+            <Stack>
+              <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+              <Stack.Screen name="+not-found" options={{ headerShown: false }} />
+            </Stack>
           </AppQueryProvider>
         </SessionProvider>
       </SafeAreaProvider>
