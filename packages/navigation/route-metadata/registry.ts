@@ -109,9 +109,10 @@ export type RouteKey = keyof typeof routes;
 export const TAB_ORDER: RouteKey[] = ['home', 'events', 'create', 'community', 'profile'];
 
 /** §9 drawer order (Director Tools listed separately; gated by permission). */
+// songs + documents live inside Resources (user design)
 export const DRAWER_ORDER: RouteKey[] = [
-  'home', 'events', 'community', 'media', 'resources', 'songs', 'rehearsals',
-  'documents', 'directory', 'search', 'favorites', 'downloads',
+  'home', 'events', 'community', 'media', 'resources', 'rehearsals',
+  'directory', 'search', 'favorites', 'downloads',
 ];
 export const DIRECTOR_TOOLS: RouteKey[] = [
   'announcements', 'members', 'attendance', 'uploads', 'analytics', 'moderation',

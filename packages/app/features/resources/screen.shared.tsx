@@ -2,10 +2,12 @@
 import { useState } from 'react';
 import { View, ScrollView, Pressable } from '@sos/ui/tw';
 import {
-  Container, Heading, Text, FolderCard, ResourceCard, EmptyState, LoadingSkeleton, IconButton,
- useSizeClass } from '@sos/ui';
+  Container, Heading, Text, FolderCard, ResourceCard, SongCard, EmptyState,
+  LoadingSkeleton, IconButton, useSizeClass,
+} from '@sos/ui';
 import { useSession, useCan } from '../../auth/session';
 import { useResourceFolders, useFolderItems, useRecentlyViewed } from '../../resources';
+import { useSongs } from '../../songs';
 import type { ResourceFolder, ResourceItem } from '../../resources';
 
 const GLYPH: Record<string, string> = {
@@ -17,16 +19,18 @@ const fmtSize = (b?: number) => (b ? `${(b / (1024 * 1024)).toFixed(1)} MB` : un
 export interface ResourcesScreenProps {
   onOpenSong?: (songId: string) => void;
   onOpenFile?: (url: string) => void;
+  onOpenDocuments?: () => void;
   onUpload?: () => void;
 }
 
 // §11 crown jewel: cloud-drive × music-library. Regular width gets a real
 // folders ▸ items two-pane (window-width keyed — §9.1/§8.2).
-export function ResourcesScreen({ onOpenSong, onOpenFile, onUpload }: ResourcesScreenProps) {
+export function ResourcesScreen({ onOpenSong, onOpenFile, onOpenDocuments, onUpload }: ResourcesScreenProps) {
   useSession();
   const canUpload = useCan('resources.upload');
   const sizeClass = useSizeClass();
   const folders = useResourceFolders();
+  const songs = useSongs();
   const [openFolder, setOpenFolder] = useState<ResourceFolder | null>(null);
   const items = useFolderItems(openFolder?.id ?? '');
   const recent = useRecentlyViewed((s) => s.entries);
@@ -40,6 +44,14 @@ export function ResourcesScreen({ onOpenSong, onOpenFile, onUpload }: ResourcesS
 
   const folderGrid = (
     <View className="flex-row flex-wrap gap-3">
+      <View className="min-w-64 flex-1">
+        <FolderCard
+          name="Documents"
+          itemCountLabel="Bylaws · forms · handbook"
+          tint="neutral"
+          onPress={onOpenDocuments}
+        />
+      </View>
       {(folders.data ?? []).map((f) => (
         <View key={f.id} className="min-w-64 flex-1">
           <FolderCard
@@ -122,6 +134,33 @@ export function ResourcesScreen({ onOpenSong, onOpenFile, onUpload }: ResourcesS
             </ScrollView>
           </View>
         ) : null}
+
+        {/* Songs live IN Resources (user design): tap one → score + music */}
+        <View className="gap-2">
+          <Heading level={2} size="title" className="text-lg">Songs</Heading>
+          <View className="flex-row flex-wrap gap-3">
+            <View className="w-40 min-[420px]:w-44">
+              <SongCard
+                title="Seed Chorale"
+                composer="Demo score"
+                metadata="SATB · follow-along"
+                onPress={() => onOpenSong?.('demo')}
+              />
+            </View>
+            {(songs.data ?? []).map((song) => (
+              <View key={song.id} className="w-40 min-[420px]:w-44">
+                <SongCard
+                  title={song.title}
+                  composer={song.composer}
+                  metadata={[song.songKey, song.tempoBpm ? `${song.tempoBpm} bpm` : undefined]
+                    .filter(Boolean).join(' · ') || 'Song'}
+                  coverUri={song.coverUri}
+                  onPress={() => onOpenSong?.(song.id)}
+                />
+              </View>
+            ))}
+          </View>
+        </View>
 
         {folders.isLoading ? (
           <View className="gap-3">

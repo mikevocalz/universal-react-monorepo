@@ -9,6 +9,7 @@ export { MediaScreen } from './features/media/screen';
 export { VideoScreen } from './features/video/screen';
 export { ErrorScreen } from './features/error/screen';
 export { SongDetailScreen } from './features/song-detail/screen';
+export { SongScreen } from './features/song/screen';
 export { ResourcesScreen } from './features/resources/screen';
 export { DocumentsScreen } from './features/documents/screen';
 export { PracticeScreen } from './features/practice/screen';

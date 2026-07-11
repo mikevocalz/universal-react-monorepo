@@ -8,7 +8,7 @@ const columns = [
       { label: 'About', href: '/' },
       { label: 'History', href: '/' },
       { label: 'Leadership', href: '/' },
-      { label: 'Join the Ensemble', href: '/' },
+      { label: 'Join the Ensemble', href: '/join' },
     ],
   },
   {
@@ -38,7 +38,7 @@ export function Footer() {
       <div className="max-w-5xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Image src="/logo.svg" alt="" width={40} height={40} />
+            <Image src="/logo-white.png" alt="" width={40} height={40} />
             <span className="text-lg font-semibold text-white">Songs of Solomon</span>
           </div>
           <p className="text-sm leading-relaxed text-ink-400">

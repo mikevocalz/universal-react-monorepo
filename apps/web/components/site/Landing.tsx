@@ -88,7 +88,7 @@ export function Landing() {
           <h1 className="font-display text-display-xl text-ink-50">Songs of Solomon</h1>
           <p className="max-w-xl text-lg leading-relaxed text-ink-200">{CANON.mission}</p>
           <Link
-            href="/register"
+            href="/join"
             onClick={() => trackCta('join', 'hero')}
             className="rounded-full bg-accent px-8 py-4 text-lg font-semibold text-on-accent transition-transform duration-base hover:scale-[1.03] motion-reduce:transition-none"
           >
@@ -136,7 +136,7 @@ export function Landing() {
           <h2 className="font-display text-display-md text-ink-50">Sing with us</h2>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/register"
+              href="/join"
               onClick={() => trackCta('join', 'final-band')}
               className="rounded-full bg-accent px-8 py-4 font-semibold text-on-accent transition-transform duration-base hover:scale-[1.03] motion-reduce:transition-none"
             >

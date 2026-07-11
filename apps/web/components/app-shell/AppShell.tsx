@@ -14,6 +14,16 @@ import { usePathname } from 'next/navigation';
 import { routes, TAB_ORDER, DRAWER_ORDER, DIRECTOR_TOOLS, useCan, useSession, type RouteKey, type RouteMetadata } from '@sos/navigation';
 import { can } from '@sos/app/permissions';
 
+// Real black/white assets per theme — CSS invert would flip the red accent to cyan.
+function Logo({ alt, size }: { alt: string; size: number }) {
+  return (
+    <>
+      <Image src="/logo.png" alt={alt} width={Math.round(size * 0.88)} height={size} className="dark:hidden" />
+      <Image src="/logo-white.png" alt="" aria-hidden width={Math.round(size * 0.88)} height={size} className="hidden dark:block" />
+    </>
+  );
+}
+
 const GLYPH: Partial<Record<RouteKey, string>> = {
   home: '⌂', events: '🗓', community: '💬', media: '▶', resources: '📁',
   songs: '♪', rehearsals: '🎤', documents: '📄', directory: '👥',
@@ -23,9 +33,9 @@ const GLYPH: Partial<Record<RouteKey, string>> = {
 };
 
 // surfaces with real routes today; the rest wait on their prompts
+// songs + documents live INSIDE Resources (user design) — not separate nav
 const LIVE: RouteKey[] = [
-  'home', 'events', 'community', 'media', 'resources', 'documents',
-  'songs', 'search', 'directory', 'profile',
+  'home', 'events', 'community', 'media', 'resources', 'search', 'directory', 'profile',
 ];
 
 function useWidth() {
@@ -165,7 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-dvh flex-col">
         <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-surface-raised/90 px-4 backdrop-blur-md">
           <Link href="/home" className="flex items-center gap-2 font-semibold text-text">
-            <Image src="/logo.svg" alt="" width={26} height={26} />
+            <Logo alt="" size={56} />
             SOS Inspires
           </Link>
           <div className="flex items-center gap-1">
@@ -199,7 +209,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     >
       <aside className="sticky top-0 flex h-dvh flex-col gap-1 border-r border-border px-3 py-5">
         <Link href="/home" className={`mb-4 flex items-center gap-3 px-2 font-semibold text-text ${expanded ? '' : 'justify-center'}`}>
-          <Image src="/logo.svg" alt="Songs of Solomon" width={34} height={34} />
+          <Logo alt="Songs of Solomon" size={34} />
           {expanded ? <span className="font-display text-lg">SOS Inspires</span> : null}
         </Link>
         <nav aria-label="Primary" className="flex flex-1 flex-col gap-1">

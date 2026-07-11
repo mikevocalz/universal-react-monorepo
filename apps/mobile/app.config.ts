@@ -24,7 +24,7 @@ const config: ExpoConfig = {
     package: 'org.sosinspires.app',
     adaptiveIcon: {
       foregroundImage: './assets/images/adaptive-icon.png',
-      backgroundColor: palette.burgundy[900],
+      backgroundColor: palette.ink[50], // black monogram needs the cream field
     },
     intentFilters: [
       {
@@ -49,7 +49,7 @@ const config: ExpoConfig = {
         imageWidth: 200,
         resizeMode: 'contain',
         backgroundColor: palette.ink[50],
-        dark: { backgroundColor: palette.burgundy[900] },
+        dark: { backgroundColor: palette.ink[50] },
       },
     ],
     [

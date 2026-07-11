@@ -39,6 +39,9 @@ export interface AudioContextLike {
   destination: AudioNodeLike;
   createOscillator(): OscillatorLike;
   createGain(): GainLike;
+  /** browsers create contexts suspended until a user gesture (autoplay policy) */
+  state?: string;
+  resume?(): Promise<unknown>;
 }
 
 export type PartTarget =
@@ -139,6 +142,9 @@ export class PracticeScheduler {
   }
 
   play(fromScoreMs = this.startedAtScoreMs, withCountIn = false): void {
+    // play() is always reached from a user gesture — the only place a
+    // suspended (autoplay-blocked) context can legally be resumed.
+    if (this.ctx.state === 'suspended') void this.ctx.resume?.();
     this.clearActive();
     const countInBeats = withCountIn ? 4 : 0;
     const countInSeconds = scoreMsToAudioSeconds(countInBeats * this.beatMs, this.tempoPercent);

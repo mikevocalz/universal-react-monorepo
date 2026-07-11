@@ -34,7 +34,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 w-full max-w-content-wide items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-3 font-semibold text-ink-50">
-          <Image src="/logo.svg" alt="Songs of Solomon" width={32} height={32} priority />
+          <Image src="/logo-white.png" alt="Songs of Solomon" width={56} height={64} priority className="h-16 w-auto" />
           Songs of Solomon
         </Link>
         <nav className="flex items-center gap-5 text-sm">

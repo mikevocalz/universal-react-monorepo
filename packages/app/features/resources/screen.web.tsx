@@ -7,6 +7,7 @@ export function ResourcesScreen() {
   return (
     <Shared
       onOpenSong={(id) => router.push(`/songs/${id}`)}
+      onOpenDocuments={() => router.push('/documents')}
       onOpenFile={(url) => window.open(url, '_blank', 'noopener')}
     />
   );

@@ -26,6 +26,14 @@ import type {
   DerivedScore, DerivedLayout, DerivedPage, DerivedPart,
 } from '../artifacts.ts';
 
+function canonicalizeMeasures(timemap: TimemapEntry[]): TimemapEntry[] {
+  let n = 0;
+  for (const entry of timemap) {
+    if (entry.measureOn) entry.measureOn = `m${++n}`;
+  }
+  return timemap;
+}
+
 let toolkitPromise: Promise<VerovioToolkit> | null = null;
 async function getToolkit(): Promise<VerovioToolkit> {
   toolkitPromise ??= createVerovioModule().then((m) => new VerovioToolkit(m));
@@ -68,11 +76,23 @@ export async function deriveScore(
     Object.entries(LAYOUT_WIDTHS) as [LayoutWidth, number][]
   ).map(([width, px]) => ({ width, pages: renderLayout(tk, musicXml, px, warnings) }));
 
+  // Verovio regenerates random xml:ids on EVERY loadData, so the timemap's
+  // measure ids never match any layout's geometry ids. Canonicalize both to
+  // document-order "m1", "m2", … — the one id space the cursor can join on.
+  for (const layout of layouts) {
+    let n = 0;
+    for (const page of layout.pages) {
+      for (const box of page.geometry.measures) box.measureId = `m${++n}`;
+    }
+  }
+
   // timemap + full-score events from the tablet layout load (already loaded last;
   // reload deterministically to be explicit)
   tk.setOptions({ ...BASE_OPTIONS, pageWidth: LAYOUT_WIDTHS.tablet });
   tk.loadData(musicXml);
-  const timemap = tk.renderToTimemap({ includeMeasures: true, includeRests: true }) as TimemapEntry[];
+  const timemap = canonicalizeMeasures(
+    tk.renderToTimemap({ includeMeasures: true, includeRests: true }) as TimemapEntry[],
+  );
   const fullMei = tk.getMEI({ noLayout: true });
 
   const parts: DerivedPart[] = [
@@ -83,7 +103,9 @@ export async function deriveScore(
   for (const target of targets) {
     const isolated = isolateTarget(musicXml, rules, target);
     tk.loadData(isolated);
-    const partTimemap = tk.renderToTimemap({ includeMeasures: true, includeRests: true }) as TimemapEntry[];
+    const partTimemap = canonicalizeMeasures(
+      tk.renderToTimemap({ includeMeasures: true, includeRests: true }) as TimemapEntry[],
+    );
     const partMei = tk.getMEI({ noLayout: true });
     parts.push({ target, noteEvents: extractNoteEvents(partMei, partTimemap) });
   }

@@ -3,7 +3,8 @@
 declare const require: (path: string) => number;
 
 export const images = {
-  logo: require('./images/logo.svg') as number,
+  logo: require('./images/logo.png') as number, // official monogram (CRW) — black, light surfaces
+  logoWhite: require('./images/logo-white.png') as number, // white variant — dark surfaces
   logoForeground: require('./images/logo-foreground.svg') as number,
 } as const;
 

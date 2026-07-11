@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
 import { useWindowDimensions } from 'react-native';
 import { View, ScrollView, Pressable } from '@sos/ui/tw';
 import { Container, Heading, Text, Button, IconButton, Checkbox } from '@sos/ui';
@@ -53,8 +54,10 @@ export function PracticeScreen({ renderCanvas }: PracticeScreenProps) {
   const layoutKey: LayoutWidth = width >= 1200 ? 'desktop' : width >= 800 ? 'tablet' : 'phone';
   const score = practice.score;
   const layout = score?.layouts.find((l) => l.width === layoutKey) ?? score?.layouts[0];
-  const canvasWidth = Math.min(width - 32, 1100);
-  const canvasHeight = Math.round(canvasWidth * 1.1);
+  // responsive: measure the actual container (rails/panes shrink the window share)
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  const onLayout = (e: LayoutChangeEvent) => setMeasuredWidth(e.nativeEvent.layout.width);
+  const canvasWidth = Math.max(280, Math.min(measuredWidth || width - 32, 1100));
 
   if (!score || !layout) return null;
 
@@ -81,11 +84,13 @@ export function PracticeScreen({ renderCanvas }: PracticeScreenProps) {
         </View>
 
         {layout.pages.map((page, i) => (
-          <View key={i} className="items-center overflow-hidden rounded-card border border-border">
+          <View key={i} onLayout={onLayout} className="items-center overflow-hidden rounded-card border border-border">
             {renderCanvas({
               page,
               width: canvasWidth,
-              height: canvasHeight,
+              // aspect-correct: height follows the derived page's own viewBox
+              height: Math.round(canvasWidth *
+                ((page.geometry.viewBox.height || 1) / (page.geometry.viewBox.width || 1))),
               activeMeasureId: activeMeasure,
               watermark: `${session.displayName ?? 'Member'} · ${new Date().toLocaleDateString()}`,
             })}
