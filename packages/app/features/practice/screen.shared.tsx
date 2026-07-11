@@ -7,7 +7,7 @@ import { Container, Heading, Text, Button, IconButton, Checkbox } from '@sos/ui'
 import { haptics } from '@sos/ui/haptics';
 import { useSession } from '../../auth/session';
 import { usePractice } from '../../practice';
-import type { DerivedPage, DerivedScore, LayoutWidth } from '@sos/score-engine';
+import type { DerivedPage, DerivedScore, LayoutWidth, NoteBox } from '@sos/score-engine';
 import demoScore from '../../practice/demo-score.json';
 
 const PARTS = ['full', 'soprano', 'alto', 'tenor', 'bass'] as const;
@@ -19,6 +19,7 @@ export interface PracticeScreenProps {
     width: number;
     height: number;
     activeMeasureId?: string;
+    activeNotes?: NoteBox[];
     watermark: string;
   }) => React.ReactNode;
 }
@@ -31,6 +32,7 @@ export function PracticeScreen({ renderCanvas }: PracticeScreenProps) {
   const practice = usePractice();
   const { width } = useWindowDimensions();
   const [activeMeasure, setActiveMeasure] = useState<string | undefined>();
+  const [nowMs, setNowMs] = useState(0);
 
   useEffect(() => {
     practice.load(demoScore as never, session.voicePart ?? 'full');
@@ -44,6 +46,8 @@ export function PracticeScreen({ renderCanvas }: PracticeScreenProps) {
     let raf: number;
     const tick = () => {
       setActiveMeasure(practice.currentMeasureId());
+      // 100ms quantized: note highlights only re-render when the beat moves
+      setNowMs(Math.floor(practice.currentScoreMs() / 100) * 100);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -92,6 +96,9 @@ export function PracticeScreen({ renderCanvas }: PracticeScreenProps) {
               height: Math.round(canvasWidth *
                 ((page.geometry.viewBox.height || 1) / (page.geometry.viewBox.width || 1))),
               activeMeasureId: activeMeasure,
+              activeNotes: practice.playing
+                ? (page.geometry.notes ?? []).filter((n) => n.onMs <= nowMs && nowMs < n.offMs)
+                : [],
               watermark: `${session.displayName ?? 'Member'} · ${new Date().toLocaleDateString()}`,
             })}
           </View>

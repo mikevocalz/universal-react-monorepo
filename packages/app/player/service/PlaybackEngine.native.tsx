@@ -112,7 +112,7 @@ export function PlaybackEngine() {
     if (!track) return;
     void PlaybackNotificationManager.show({
       title: track.title,
-      artist: track.subtitle ?? 'SOS Inspires',
+      artist: track.subtitle ?? 'Songs of Solomon',
       artwork: track.coverUri,
       duration: track.durationSeconds,
       speed: rate,

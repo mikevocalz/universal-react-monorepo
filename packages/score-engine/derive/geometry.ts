@@ -1,7 +1,12 @@
 /** Measure geometry from flattened SVG: bbox per measure id, page-normalized. */
 
-import type { PageGeometry, MeasureBox } from '../artifacts.ts';
-export type { PageGeometry, MeasureBox } from '../artifacts.ts';
+import type { PageGeometry, MeasureBox, NoteBox } from '../artifacts.ts';
+export type { PageGeometry, MeasureBox, NoteBox } from '../artifacts.ts';
+
+export interface NoteTimes {
+  onMs: number;
+  offMs: number;
+}
 
 /** bbox over the measure's straight line segments (staff lines, barlines):
  *  their M/L coords are absolute page coords and span exactly the measure —
@@ -35,7 +40,16 @@ function measureFragment(svg: string, start: number): string {
   return svg.slice(start, start + 20000);
 }
 
-export function extractGeometry(flatSvg: string): PageGeometry {
+// Notehead glyph extents around its translate() origin, in Verovio units
+// (whole-note glyph ≈ 405×266 at the 0.72 notehead scale, plus breathing room).
+const NOTE_PAD_L = 60, NOTE_PAD_R = 360, NOTE_PAD_Y = 160;
+
+/**
+ * @param noteTimes note id → on/off ms from the SAME loadData's timemap —
+ * ids only line up within one render, so the join happens here and the
+ * emitted NoteBoxes carry times instead of ids.
+ */
+export function extractGeometry(flatSvg: string, noteTimes?: Map<string, NoteTimes>): PageGeometry {
   const vb = /viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/.exec(flatSvg);
   const viewBox = { width: Number(vb?.[1] ?? 0), height: Number(vb?.[2] ?? 0) };
 
@@ -61,5 +75,28 @@ export function extractGeometry(flatSvg: string): PageGeometry {
       });
     }
   }
-  return { viewBox, measures };
+  const notes: NoteBox[] = [];
+  if (noteTimes?.size) {
+    const nRe = /<g id="([^"]+)" class="note">/g;
+    for (let m = nRe.exec(flatSvg); m; m = nRe.exec(flatSvg)) {
+      const times = noteTimes.get(m[1]!);
+      if (!times) continue;
+      // notehead position = its absolute translate() origin
+      const at = /translate\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)/.exec(
+        measureFragment(flatSvg, m.index),
+      );
+      if (!at) continue;
+      const cx = Number(at[1]), cy = Number(at[2]);
+      notes.push({
+        x: (cx - NOTE_PAD_L + dx) * scale,
+        y: (cy - NOTE_PAD_Y + dy) * scale,
+        width: (NOTE_PAD_L + NOTE_PAD_R) * scale,
+        height: NOTE_PAD_Y * 2 * scale,
+        onMs: times.onMs,
+        offMs: times.offMs,
+      });
+    }
+  }
+
+  return { viewBox, measures, notes };
 }

@@ -34,6 +34,7 @@ interface PracticeActions {
   seekBy: (deltaMs: number) => void;
   markSectionLearned: () => void;
   currentMeasureId: () => string | undefined;
+  currentScoreMs: () => number;
   stop: () => void;
 }
 
@@ -112,6 +113,7 @@ export const usePractice = create<PracticeState & PracticeActions>()((set, get) 
     // local counter keeps the §11.1 UX honest meanwhile.
     set((s) => ({ learnedSections: s.learnedSections + 1 })),
   currentMeasureId: () => getScheduler().currentMeasureId(),
+  currentScoreMs: () => getScheduler().currentScoreMs(),
   stop: () => {
     getScheduler().stop();
     releaseAudioFocus('practice-engine');

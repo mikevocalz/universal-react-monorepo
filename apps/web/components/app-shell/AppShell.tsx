@@ -176,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-surface-raised/90 px-4 backdrop-blur-md">
           <Link href="/home" className="flex items-center gap-2 font-semibold text-text">
             <Logo alt="" size={56} />
-            SOS Inspires
+            Songs of Solomon
           </Link>
           <div className="flex items-center gap-1">
             <Link href="/search" aria-label="Search" className="px-2 text-lg text-text-muted">🔍</Link>
@@ -210,7 +210,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 flex h-dvh flex-col gap-1 border-r border-border px-3 py-5">
         <Link href="/home" className={`mb-4 flex items-center gap-3 px-2 font-semibold text-text ${expanded ? '' : 'justify-center'}`}>
           <Logo alt="Songs of Solomon" size={34} />
-          {expanded ? <span className="font-display text-lg">SOS Inspires</span> : null}
+          {expanded ? <span className="font-display text-lg">Songs of Solomon</span> : null}
         </Link>
         <nav aria-label="Primary" className="flex flex-1 flex-col gap-1">
           {railItems.map((k) => <RailItem key={k} k={k} expanded={expanded} />)}

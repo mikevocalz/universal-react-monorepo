@@ -23,7 +23,7 @@ export async function registerPushToken(client: AppSupabaseClient): Promise<stri
   if (status !== 'granted') return null;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
-      name: 'SOS Inspires',
+      name: 'Songs of Solomon',
       importance: Notifications.AndroidImportance.DEFAULT,
     });
     await Notifications.setNotificationChannelAsync('rehearsals', {

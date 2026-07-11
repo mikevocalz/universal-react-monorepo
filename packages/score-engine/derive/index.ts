@@ -52,11 +52,22 @@ const BASE_OPTIONS = {
 function renderLayout(tk: VerovioToolkit, musicXml: string, pageWidth: number, warnings: string[]): DerivedPage[] {
   tk.setOptions({ ...BASE_OPTIONS, pageWidth });
   if (!tk.loadData(musicXml)) throw new Error('verovio failed to load score');
+  // note on/off times from THIS load — the only render whose ids match the SVG
+  const tm = tk.renderToTimemap({ includeMeasures: true, includeRests: true }) as TimemapEntry[];
+  const lastMs = tm.at(-1)?.tstamp ?? 0;
+  const noteTimes = new Map<string, { onMs: number; offMs: number }>();
+  for (const entry of tm) {
+    for (const id of entry.on ?? []) noteTimes.set(id, { onMs: entry.tstamp, offMs: lastMs });
+    for (const id of entry.off ?? []) {
+      const n = noteTimes.get(id);
+      if (n) n.offMs = entry.tstamp;
+    }
+  }
   const pages: DerivedPage[] = [];
   for (let p = 1; p <= tk.getPageCount(); p++) {
     const flat = flattenSvg(tk.renderToSVG(p));
     warnings.push(...flat.warnings);
-    pages.push({ svg: flat.svg, geometry: extractGeometry(flat.svg) });
+    pages.push({ svg: flat.svg, geometry: extractGeometry(flat.svg, noteTimes) });
   }
   return pages;
 }

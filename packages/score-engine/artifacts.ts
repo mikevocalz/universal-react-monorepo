@@ -28,9 +28,21 @@ export interface MeasureBox {
   height: number;
 }
 
+/** Notehead box keyed by TIME, not id — Verovio ids are unstable across
+ *  renders, so the client highlights active notes by `onMs <= t < offMs`. */
+export interface NoteBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  onMs: number;
+  offMs: number;
+}
+
 export interface PageGeometry {
   viewBox: { width: number; height: number };
   measures: MeasureBox[];
+  notes?: NoteBox[];
 }
 
 export interface MappingRule {

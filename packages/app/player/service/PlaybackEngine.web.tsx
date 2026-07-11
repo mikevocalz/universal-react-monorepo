@@ -93,7 +93,7 @@ export function PlaybackEngine() {
     if (!track || !('mediaSession' in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,
-      artist: track.subtitle ?? 'SOS Inspires',
+      artist: track.subtitle ?? 'Songs of Solomon',
       artwork: track.coverUri ? [{ src: track.coverUri }] : [],
     });
   }, [track]);

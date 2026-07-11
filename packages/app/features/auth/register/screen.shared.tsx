@@ -57,7 +57,7 @@ export function RegisterScreen() {
     <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="form" className="gap-4 py-8">
         <View className="items-center gap-1">
-          <Heading level={1} size="display-sm">Join SOS Inspires</Heading>
+          <Heading level={1} size="display-sm">Join Songs of Solomon</Heading>
           <Text tone="muted" className="text-center">
             Membership details are confirmed by your director.
           </Text>

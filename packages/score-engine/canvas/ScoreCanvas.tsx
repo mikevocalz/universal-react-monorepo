@@ -10,7 +10,7 @@ import { useMemo, type ReactNode } from 'react';
 import {
   Canvas, ImageSVG, Skia, Group, Rect, Text as SkiaText, matchFont,
 } from '@shopify/react-native-skia';
-import type { DerivedPage } from '../artifacts.ts';
+import type { DerivedPage, NoteBox } from '../artifacts.ts';
 
 export interface ScoreCanvasProps {
   page: DerivedPage;
@@ -19,6 +19,8 @@ export interface ScoreCanvasProps {
   height: number;
   /** measure id to highlight (from PracticeScheduler.currentMeasureId()) */
   activeMeasureId?: string;
+  /** notes sounding right now (time-filtered by the screen) */
+  activeNotes?: NoteBox[];
   /** §11.1 watermark: member name/email + timestamp on EVERY page */
   watermark: string;
   /** transform state (pinch/pan owned by the screen — rung-4 gestures) */
@@ -29,10 +31,11 @@ export interface ScoreCanvasProps {
 }
 
 const HIGHLIGHT = '#E8761E33'; // ember at ~20% — token-derived (theme ember-500)
+const NOTE_HIGHLIGHT = '#E8761E73'; // sounding notes pop above the measure wash
 const WATERMARK_COLOR = '#5C1A2426';
 
 export function ScoreCanvas({
-  page, width, height, activeMeasureId, watermark,
+  page, width, height, activeMeasureId, activeNotes, watermark,
   scale = 1, translateX = 0, translateY = 0, children,
 }: ScoreCanvasProps) {
   const svg = useMemo(() => Skia.SVG.MakeFromString(page.svg), [page.svg]);
@@ -62,6 +65,9 @@ export function ScoreCanvas({
         {active ? (
           <Rect x={active.x} y={active.y} width={active.width} height={active.height} color={HIGHLIGHT} />
         ) : null}
+        {(activeNotes ?? []).map((n, i) => (
+          <Rect key={i} x={n.x} y={n.y} width={n.width} height={n.height} color={NOTE_HIGHLIGHT} />
+        ))}
         {svg ? (
           <ImageSVG svg={svg} x={0} y={0}
             width={page.geometry.viewBox.width} height={page.geometry.viewBox.height} />

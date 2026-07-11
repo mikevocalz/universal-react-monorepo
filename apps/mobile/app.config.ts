@@ -4,7 +4,7 @@ import { palette } from '@sos/theme';
 // §13.2 — typed Expo config. Launch assets live in apps/mobile/assets;
 // brand assets live in packages/assets.
 const config: ExpoConfig = {
-  name: 'SOS Inspires',
+  name: 'Songs of Solomon',
   slug: 'sos-inspires',
   scheme: 'sosinspires',
   version: '0.1.0',

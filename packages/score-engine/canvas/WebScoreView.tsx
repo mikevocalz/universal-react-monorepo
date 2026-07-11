@@ -7,13 +7,15 @@
  * arrives with P2 ink annotations.
  */
 import type { CSSProperties } from 'react';
-import type { DerivedPage } from '../artifacts.ts';
+import type { DerivedPage, NoteBox } from '../artifacts.ts';
 
 export interface WebScoreViewProps {
   page: DerivedPage;
   width: number;
   height: number;
   activeMeasureId?: string;
+  /** notes sounding right now (time-filtered by the screen) */
+  activeNotes?: NoteBox[];
   watermark: string;
 }
 
@@ -27,7 +29,7 @@ const wmStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-export function WebScoreView({ page, width, height, activeMeasureId, watermark }: WebScoreViewProps) {
+export function WebScoreView({ page, width, height, activeMeasureId, activeNotes, watermark }: WebScoreViewProps) {
   const vb = page.geometry.viewBox;
   const fit = Math.min(width / (vb.width || 1), height / (vb.height || 1));
   const active = activeMeasureId
@@ -50,6 +52,20 @@ export function WebScoreView({ page, width, height, activeMeasureId, watermark }
           }}
         />
       ) : null}
+      {(activeNotes ?? []).map((n, i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            left: n.x * fit,
+            top: n.y * fit,
+            width: n.width * fit,
+            height: n.height * fit,
+            background: 'rgba(232, 118, 30, 0.45)',
+            borderRadius: 999,
+          }}
+        />
+      ))}
       <div
         style={{ position: 'absolute', inset: 0 }}
         // Derived, trusted-tier artifact — flattened + validated at derivation (§11.1)

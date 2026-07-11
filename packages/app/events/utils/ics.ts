@@ -11,7 +11,7 @@ export function buildIcs(event: EventDetail): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SOS Inspires//EN',
+    'PRODID:-//Songs of Solomon//EN',
     'BEGIN:VEVENT',
     `UID:sos-${event.id}@sosinspires.org`,
     `DTSTAMP:${icsDate(new Date().toISOString())}`,
