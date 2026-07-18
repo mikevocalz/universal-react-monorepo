@@ -5,6 +5,9 @@ import type { NextConfig } from 'next'
 // forest. RN globals (__DEV__) come from a runtime shim imported in the root
 // layout instead of DefinePlugin.
 const nextConfig: NextConfig = {
+  experimental: {
+    viewTransition: true,
+  },
   // 16.3 Instant Navigations: dynamic-by-default, no implicit caching;
   // shell-per-route prefetching (see docs/references — Next 16.3 preview).
   cacheComponents: true,

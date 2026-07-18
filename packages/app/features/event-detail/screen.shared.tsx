@@ -1,5 +1,4 @@
 'use client';
-import { Share, Platform } from 'react-native';
 import { useSession } from '../../auth/session';
 import {
   useEventDetail, useRsvpEvent, buildIcs, EventDetailView,
@@ -8,9 +7,10 @@ import { useCheckIn } from '../../attendance';
 
 export interface EventDetailScreenProps {
   eventId: string;
+  onExportIcs?: (ics: string, title: string) => void | Promise<unknown>;
 }
 
-export function EventDetailScreen({ eventId }: EventDetailScreenProps) {
+export function EventDetailScreen({ eventId, onExportIcs }: EventDetailScreenProps) {
   const session = useSession();
   const detail = useEventDetail(eventId);
   const rsvp = useRsvpEvent();
@@ -19,15 +19,7 @@ export function EventDetailScreen({ eventId }: EventDetailScreenProps) {
   const exportIcs = async () => {
     if (!detail.data) return;
     const ics = buildIcs(detail.data);
-    if (Platform.OS === 'web') {
-      const url = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${detail.data.title}.ics`;
-      a.click();
-    } else {
-      await Share.share({ message: ics, title: detail.data.title });
-    }
+    await onExportIcs?.(ics, detail.data.title);
   };
 
   return (

@@ -48,7 +48,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <body className="flex min-h-screen flex-col font-sans">
         <NextTopLoader color="var(--color-accent)" height={3} showSpinner={false} />
         {children}
       </body>

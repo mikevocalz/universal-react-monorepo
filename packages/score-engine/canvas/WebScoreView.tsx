@@ -17,6 +17,8 @@ export interface WebScoreViewProps {
   /** notes sounding right now (time-filtered by the screen) */
   activeNotes?: NoteBox[];
   watermark: string;
+  pageNumber?: number;
+  pageCount?: number;
 }
 
 const wmStyle: CSSProperties = {
@@ -29,11 +31,30 @@ const wmStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-export function WebScoreView({ page, width, height, activeMeasureId, activeNotes, watermark }: WebScoreViewProps) {
+export function WebScoreView({
+  page,
+  width,
+  height,
+  activeMeasureId,
+  activeNotes,
+  watermark,
+  pageNumber,
+  pageCount,
+}: WebScoreViewProps) {
   const vb = page.geometry.viewBox;
   const fit = Math.min(width / (vb.width || 1), height / (vb.height || 1));
   const active = activeMeasureId
     ? page.geometry.measures.find((m) => m.measureId === activeMeasureId)
+    : undefined;
+  const activeBeat = activeNotes?.length
+    ? activeNotes.reduce(
+      (box, note) => ({
+        x: Math.min(box.x, note.x),
+        top: Math.min(box.top, note.y),
+        bottom: Math.max(box.bottom, note.y + note.height),
+      }),
+      { x: Number.POSITIVE_INFINITY, top: Number.POSITIVE_INFINITY, bottom: 0 },
+    )
     : undefined;
 
   return (
@@ -66,6 +87,21 @@ export function WebScoreView({ page, width, height, activeMeasureId, activeNotes
           }}
         />
       ))}
+      {activeBeat ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: activeBeat.x * fit - 2,
+            top: Math.max(0, activeBeat.top * fit - 18),
+            width: 4,
+            height: Math.min(height, (activeBeat.bottom - activeBeat.top) * fit + 36),
+            background: 'rgba(92, 26, 36, 0.78)',
+            borderRadius: 999,
+            boxShadow: '0 0 0 4px rgba(232, 118, 30, 0.16)',
+            transition: 'left 90ms linear, top 90ms linear, height 90ms linear',
+          }}
+        />
+      ) : null}
       <div
         style={{ position: 'absolute', inset: 0 }}
         // Derived, trusted-tier artifact — flattened + validated at derivation (§11.1)
@@ -75,6 +111,22 @@ export function WebScoreView({ page, width, height, activeMeasureId, activeNotes
       />
       <span style={{ ...wmStyle, left: 12, bottom: 12 }}>{watermark}</span>
       <span style={{ ...wmStyle, left: width / 4, top: height / 2 }}>{watermark}</span>
+      {pageNumber ? (
+        <span
+          style={{
+            position: 'absolute',
+            right: 18,
+            bottom: 12,
+            color: 'rgba(22, 17, 15, 0.72)',
+            fontFamily: 'serif',
+            fontSize: 13,
+            fontVariantNumeric: 'tabular-nums',
+            pointerEvents: 'none',
+          }}
+        >
+          {pageCount && pageCount > 1 ? `${pageNumber} / ${pageCount}` : pageNumber}
+        </span>
+      ) : null}
     </div>
   );
 }

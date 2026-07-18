@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Link } from 'solito/link';
 import { View } from '@sos/ui/tw';
 import { Container, TextField, Button, Text, Heading, ErrorMessage } from '@sos/ui';
 import { signInSchema } from '../../../auth/schemas/auth.schema';
@@ -12,6 +13,13 @@ export function SignInScreen() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState<string | undefined>();
 
+  const getRedirectTo = () => {
+    if (typeof window === 'undefined') return undefined;
+    const next = new URLSearchParams(window.location.search).get('next');
+    const target = next?.startsWith('/') && !next.startsWith('//') ? next : '/home';
+    return `${window.location.origin}${target}`;
+  };
+
   const submit = async () => {
     const parsed = signInSchema.safeParse({ email });
     if (!parsed.success) {
@@ -21,7 +29,7 @@ export function SignInScreen() {
     setError(undefined);
     setStatus('sending');
     try {
-      await signInWithMagicLink(parsed.data.email);
+      await signInWithMagicLink(parsed.data.email, getRedirectTo());
       setStatus('sent');
     } catch (e) {
       setStatus('idle');
@@ -57,6 +65,11 @@ export function SignInScreen() {
               onPress={submit}
               loading={status === 'sending'}
             />
+            <View className="items-center">
+              <Link href="/register">
+                <Text className="text-primary">Need an account? Sign up</Text>
+              </Link>
+            </View>
           </>
         )}
       </Container>

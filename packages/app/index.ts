@@ -18,6 +18,8 @@ export { DirectoryScreen } from './features/directory/screen';
 export { ProfileScreen } from './features/profile/screen';
 export { SignInScreen } from './features/auth/sign-in/screen';
 export { RegisterScreen } from './features/auth/register/screen';
+export { ForgotPasswordScreen } from './features/auth/forgot-password/screen';
+export { ResetPasswordScreen } from './features/auth/reset-password/screen';
 export * from './auth';
 export { can, ROLES, type Role, type Permission } from './permissions';
 export { AppQueryProvider, createQueryClient } from './providers/query-provider';

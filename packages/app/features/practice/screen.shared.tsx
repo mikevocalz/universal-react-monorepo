@@ -7,7 +7,7 @@ import { Container, Heading, Text, Button, IconButton, Checkbox } from '@sos/ui'
 import { haptics } from '@sos/ui/haptics';
 import { useSession } from '../../auth/session';
 import { usePractice } from '../../practice';
-import type { DerivedPage, DerivedScore, LayoutWidth, NoteBox } from '@sos/score-engine';
+import type { DerivedPage, LayoutWidth, NoteBox } from '@sos/score-engine';
 import demoScore from '../../practice/demo-score.json';
 
 const PARTS = ['full', 'soprano', 'alto', 'tenor', 'bass'] as const;

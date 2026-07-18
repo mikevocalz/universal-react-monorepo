@@ -5,9 +5,9 @@ const columns = [
   {
     heading: 'Ensemble',
     links: [
-      { label: 'About', href: '/' },
-      { label: 'History', href: '/' },
-      { label: 'Leadership', href: '/' },
+      { label: 'Home', href: '/' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Programs', href: '/programs' },
       { label: 'Join the Ensemble', href: '/join' },
     ],
   },
@@ -22,11 +22,12 @@ const columns = [
     ],
   },
   {
-    heading: 'Members',
+    heading: 'Visit',
     links: [
-      { label: 'Open App', href: '/home' },
-      { label: 'Events', href: '/home' },
-      { label: 'Resources', href: '/home' },
+      { label: 'Events', href: '/events' },
+      { label: 'Media', href: '/media' },
+      { label: 'Contact Us', href: '/contact' },
+      { label: 'Login', href: '/sign-in' },
     ],
   },
 ]
@@ -38,7 +39,7 @@ export function Footer() {
       <div className="max-w-5xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Image src="/logo-white.png" alt="" width={40} height={40} />
+            <Image src="/logo-white.png" alt="" width={35} height={40} />
             <span className="text-lg font-semibold text-white">Songs of Solomon</span>
           </div>
           <p className="text-sm leading-relaxed text-ink-400">

@@ -21,11 +21,12 @@ export interface ResourcesScreenProps {
   onOpenFile?: (url: string) => void;
   onOpenDocuments?: () => void;
   onUpload?: () => void;
+  testSheetMusic?: readonly ResourceItem[];
 }
 
 // §11 crown jewel: cloud-drive × music-library. Regular width gets a real
 // folders ▸ items two-pane (window-width keyed — §9.1/§8.2).
-export function ResourcesScreen({ onOpenSong, onOpenFile, onOpenDocuments, onUpload }: ResourcesScreenProps) {
+export function ResourcesScreen({ onOpenSong, onOpenFile, onOpenDocuments, onUpload, testSheetMusic = [] }: ResourcesScreenProps) {
   useSession();
   const canUpload = useCan('resources.upload');
   const sizeClass = useSizeClass();
@@ -116,6 +117,23 @@ export function ResourcesScreen({ onOpenSong, onOpenFile, onOpenDocuments, onUpl
             />
           ) : null}
         </View>
+
+        {testSheetMusic.length ? (
+          <View className="gap-2">
+            <Heading level={2} size="title" className="text-lg">Sheet music test</Heading>
+            <View className="gap-2">
+              {testSheetMusic.map((item) => (
+                <ResourceCard
+                  key={item.id}
+                  glyph="📄"
+                  title={item.title}
+                  metadata={[item.fileType?.toUpperCase(), fmtSize(item.sizeBytes)].filter(Boolean).join(' · ') || 'Sheet music'}
+                  onPress={() => openItem(item)}
+                />
+              ))}
+            </View>
+          </View>
+        ) : null}
 
         {recent.length ? (
           <View className="gap-2">

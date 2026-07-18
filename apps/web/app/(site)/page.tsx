@@ -5,9 +5,9 @@ import { Footer } from '../../components'
 // §8.1 landing — server shell; motion lives in the Landing client island.
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-surface">
+    <div className="flex min-h-screen flex-1 flex-col bg-surface">
       <SiteHeader />
-      <main className="flex-1">
+      <main className="min-h-screen flex-1">
         <Landing />
       </main>
       <Footer />

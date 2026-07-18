@@ -12,6 +12,28 @@ export const FORBID_GSAP = [
   },
 ];
 
+// Browser motion/rendering systems must not enter the native app or shared
+// package code that Metro can resolve.
+export const FORBID_WEB_RENDERING_FROM_NATIVE = [
+  ...FORBID_GSAP,
+  {
+    group: [
+      'framer-motion',
+      'framer-motion/*',
+      'lenis',
+      'lenis/*',
+      '@studio-freight/lenis',
+      '@studio-freight/lenis/*',
+      '@react-three/fiber',
+      '@react-three/fiber/*',
+      '@react-three/drei',
+      '@react-three/drei/*',
+    ],
+    message:
+      'Browser-only animation/rendering libraries stay in apps/web or *.web files; native uses Reanimated, Gesture Handler, Legend Motion, and Skia.',
+  },
+];
+
 // Backend SDKs are only touched through @sos/supabase / @sos/payload,
 // and only from repositories inside packages/app/<domain>.
 export const FORBID_BACKEND_DIRECT = [

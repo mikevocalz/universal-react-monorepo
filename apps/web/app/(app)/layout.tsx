@@ -15,7 +15,7 @@ export default function AppLayout({ children }: Readonly<{ children: React.React
     <SessionProvider>
       <AppQueryProvider>
         {/* usePathname is a dynamic client hook — Suspense keeps shells instant (16.3) */}
-        <Suspense fallback={<div className="min-h-dvh" />}>
+        <Suspense fallback={<div className="min-h-screen" />}>
           <AppShell>{children}</AppShell>
         </Suspense>
         <PlayerDock />

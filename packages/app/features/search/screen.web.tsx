@@ -4,5 +4,14 @@ import { SearchScreen as Shared } from './screen.shared';
 
 export function SearchScreen() {
   const router = useRouter();
-  return <Shared onOpen={(p) => router.push(p)} />;
+  return (
+    <Shared
+      onOpen={(path) => {
+        const memberPath = path
+          .replace(/^\/events\//, '/member/events/')
+          .replace(/^\/media\//, '/member/media/');
+        router.push(memberPath);
+      }}
+    />
+  );
 }

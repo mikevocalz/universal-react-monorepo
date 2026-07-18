@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Link } from 'solito/link';
 import { View, ScrollView } from '@sos/ui/tw';
 import {
   Container, TextField, Button, Text, Heading, ErrorMessage, Checkbox, Select,
@@ -21,6 +22,13 @@ export function RegisterScreen() {
     setForm((f) => ({ ...f, [k]: v }));
 
   const minor = form.dob.length === 10 && isMinor(form.dob);
+
+  const getRedirectTo = () => {
+    if (typeof window === 'undefined') return undefined;
+    const next = new URLSearchParams(window.location.search).get('next');
+    const target = next?.startsWith('/') && !next.startsWith('//') ? next : '/home';
+    return `${window.location.origin}${target}`;
+  };
 
   const submit = async () => {
     const input = {
@@ -45,7 +53,7 @@ export function RegisterScreen() {
     setError(undefined);
     setStatus('sending');
     try {
-      await registerWithEmail(parsed.data);
+      await registerWithEmail(parsed.data, getRedirectTo());
       setStatus('sent');
     } catch (e) {
       setStatus('idle');
@@ -57,9 +65,9 @@ export function RegisterScreen() {
     <ScrollView className="mx-auto min-h-screen w-full max-w-screen-2xl flex-1 bg-surface">
       <Container width="form" className="gap-4 py-8">
         <View className="items-center gap-1">
-          <Heading level={1} size="display-sm">Join Songs of Solomon</Heading>
+          <Heading level={1} size="display-sm">Create member account</Heading>
           <Text tone="muted" className="text-center">
-            Membership details are confirmed by your director.
+            Account access is for current and former SOS members.
           </Text>
         </View>
         {status === 'sent' ? (
@@ -103,6 +111,11 @@ export function RegisterScreen() {
             ) : null}
             <ErrorMessage message={error} />
             <Button fullWidth title="Register" onPress={submit} loading={status === 'sending'} />
+            <View className="items-center">
+              <Link href="/sign-in">
+                <Text className="text-primary">Already have an account? Login</Text>
+              </Link>
+            </View>
           </>
         )}
       </Container>
